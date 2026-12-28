@@ -1,6 +1,6 @@
 # Site and discovery
 
-The intended host is https://cohortfold.korayoner.dev/ and the planned source location is https://github.com/onerkoray/CohortFold. Their presence in this candidate does not claim that either is live.
+[CohortFold](https://cohortfold.korayoner.dev/) is hosted on Vercel. The [source repository](https://github.com/onerkoray/CohortFold) includes the page templates. The [RC1 archives](https://github.com/onerkoray/CohortFold/releases/tag/v1.0.0-rc.1) are frozen. The main branch also contains subsequent documentation and site fixes.
 
 | Path | Role | Search setting |
 |---|---|---|
@@ -14,4 +14,4 @@ Each content page contains a separate title and description, Open Graph and Twit
 
 The Vercel header file and static host rules are alternatives. The content security policy in the HTML limits connections. Server policy adds a frame restriction. Do not replace Studio's hashed script and style rules with the policy of the overview. Studio executes WASM and uses a local blob worker. Do not inject analytics, remote fonts, preview toolbars or automatic script rewriting.
 
-The package is prepared for a future public host. For private review, use local files or an authenticated isolated environment. Search directives are not access control. A theme preference is stored only after an explicit selection. Links to other sites require navigation and may expose ordinary request metadata. No user inputs belong in links or query strings.
+For private review, use local files or an authenticated isolated environment. Search directives are not access control. A theme preference is stored only after an explicit selection. Links to other sites require navigation and may expose ordinary request metadata. No user inputs belong in links or query strings.

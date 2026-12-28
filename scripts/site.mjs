@@ -20,7 +20,7 @@ for (const [file,label,title,description] of pages){
   const {head,brand,foot}=regions({...root,title,description});
   const app={'@type':'SoftwareApplication','@id':root.url+'#software',name:root.name,url:root.url,
     operatingSystem:'Cross-platform',applicationCategory:'DeveloperApplication',
-    softwareVersion:read('VERSION').trim(),license:root.url+'LICENSE',
+    softwareVersion:read('VERSION').trim(),license:root.url+'LICENSE.txt',
     description:root.description, image:root.url+'og.png',sameAs:gh};
   const data={'@context':'https://schema.org','@graph':[
     {'@type':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'en',about:{'@id':app['@id']}},
@@ -61,3 +61,6 @@ ${foot}
 }
 for (const [f,v] of Object.entries(render('web'))) save('web/'+f,v);
 save('web/studio.html', read('engine/dist/studio/ZeroLeak-Studio.html'));
+
+// Keep the original notice files intact and serve readable copies on static hosts.
+for (const file of ['LICENSE','NOTICE']) save('web/'+file+'.txt',read('web/'+file));

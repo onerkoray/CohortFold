@@ -1,23 +1,38 @@
 # <img src="brand/logo.svg" width="36" alt=""> CohortFold
 
-**Review what linked data releases reveal.** Explore a fixed cohort in your browser, compare disclosure risk with query accuracy and inspect the evidence behind a transformation.
+**How much more can someone learn by linking successive data releases?** CohortFold shows how groups shrink across releases, how masking affects analytical queries and what a signed result can establish. The interactive workspace runs locally in your browser using Rust and WebAssembly.
 
-[Open Studio](https://cohortfold.korayoner.dev/studio.html) · [Walkthrough](https://cohortfold.korayoner.dev/guide.html) · [Trust model](https://cohortfold.korayoner.dev/trust.html) · [Release notes](CHANGELOG.md)
+[Open Studio](https://cohortfold.korayoner.dev/studio.html) · [Explore the example](https://cohortfold.korayoner.dev/) · [Download RC1](https://github.com/onerkoray/CohortFold/releases/tag/v1.0.0-rc.1) · [Trust model](https://cohortfold.korayoner.dev/trust.html) · [Build checks](https://github.com/onerkoray/CohortFold/actions/workflows/candidate.yml)
 
-> **1.0.0-rc.1** · Evaluation with synthetic data only. Unsigned. Independent security assessment and production acceptance are pending. The links above target the planned hosted edition. The checkout runs offline.
+> **1.0.0-rc.1** is an unsigned release candidate for synthetic data. Independent security review and production acceptance are pending. Keep confidential records out of the demo.
+
+## Four releases, one cohort
 
 ![In a synthetic cohort of 108, combining four releases places 49 members in groups under five. The fourth release alone places six in such groups.](brand/history.svg)
 
-## A small group can appear across releases
+Each of the four releases contains a slightly different population. We follow the **108 people present in all four**. A small group contains fewer than five people with the same observed values.
 
-Suppose four extracts describe the same 108 people. A person can belong to a large group in every extract and still have very few peers with the same **sequence** of observed values. In this example 41 people fall below five only after linkage. Two more already belonged to a small group in an earlier extract and six do in the last one. The combined count is 49. These are counts under a specified grouping rule. They do not measure confirmed identification.
+| Observation | Members in small groups |
+| --- | ---: |
+| Fourth release viewed alone | 6 |
+| Complete history across all four releases | 49 |
+| Of those 49, people who never fell below five in any single release | 41 |
+
+The other eight appeared in a small group at least once. Six did so in the final release and two only in earlier releases. Small groups warrant review. They do not establish that a person was identified.
+
+[Reproduce this comparison in Studio](https://cohortfold.korayoner.dev/studio.html#history) with the default settings. Select **R4** and compare **Linked below k = 5** with **Below k only after composition**.
 
 ## Try it offline
 
-1. Extract the source archive. Open `web/index.html` in a current desktop Chromium browser. The smaller web archive starts at `index.html`.
-2. Choose **Release 2** and compare 14 combined with four in that release alone. Switch to **Release 4** to see the example above.
-3. Open **Studio → Validate & compile**. Check the planner gate, then select **Contract & DAG** to inspect customer and order keys.
-4. In **Pareto Lab**, compare a masking rule with an age bucket. Use **Release history** to explore the retail cohort. Reset to the synthetic demo when finished.
+| Download | Use it for | Start here after extraction |
+| --- | --- | --- |
+| [Web ZIP](https://github.com/onerkoray/CohortFold/releases/download/v1.0.0-rc.1/CohortFold-Web-1.0.0-rc.1.zip) | Standalone browser demo | `CohortFold-Web/index.html` |
+| [Source ZIP](https://github.com/onerkoray/CohortFold/releases/download/v1.0.0-rc.1/CohortFold-Source-1.0.0-rc.1.zip) | Rust, WASM, Python adapters and verification tools | `CohortFold/web/index.html` |
+
+1. Check the [published SHA-256 digests](https://github.com/onerkoray/CohortFold/releases/download/v1.0.0-rc.1/SHA256SUMS) against the named archives. GitHub’s automatically generated snapshots have different bytes.
+2. Open the start page in a current desktop Chromium browser. Select **Release 2** to compare 14 members after linkage with four in that release alone.
+3. Open **Studio → Validate & compile**. Inspect the customer and order keys under **Contract & DAG**.
+4. In **Pareto Lab**, compare policies and inspect the queries that lose accuracy. The [walkthrough](https://cohortfold.korayoner.dev/guide.html) explains each step.
 
 The browser needs no installation, server, API token or analytics service. It remembers an explicit theme preference when storage is available. Workspace records stay in memory unless you export them. Files you save may contain sensitive material.
 
@@ -45,4 +60,4 @@ For a Git checkout use `python -IB scripts/check.py` with Node.js 22 or later. C
 
 [Repository guide](docs/BUILD.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Apache-2.0](LICENSE) · [Component notices](NOTICE)
 
-CohortFold is the distribution name. ZeroLeak remains in the internal module names, CLI, test fixtures and versioned formats. Historical reports describe the component versions that produced them. This edition includes no manuscript, research replication package or claim of independent validation. The site kit, artwork, third-party components and fonts retain their [separate terms](web/KIT-SCOPE.txt).
+CohortFold is the distribution name. ZeroLeak remains in the internal module names, CLI, test fixtures and versioned formats. Historical reports describe the component versions that produced them. The site kit, artwork, third-party components and fonts retain their [separate terms](web/KIT-SCOPE.txt).

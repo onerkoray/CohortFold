@@ -35,7 +35,9 @@ if(el("wave")){
     buttons.forEach((b,k)=>b.setAttribute("aria-pressed",String(i===k)));
     el("combined").textContent=all;
     el("single").textContent=now;
-    el("summary").textContent="At release "+(i+1)+", "+linked+" of 108 members were below five only after linkage.";
+    el("summary").textContent = i === 0
+      ? "No group is smaller than five in the first release. Select another release to compare linked groups."
+      : "Of the "+all+" members in small groups, "+linked+" were in groups of five or more in each individual release up to this point.";
     svg.querySelector(".cursor").setAttribute("x1",48+132*i);
     svg.querySelector(".cursor").setAttribute("x2",48+132*i);
     svg.querySelectorAll("circle").forEach((node,j)=>{

@@ -52,6 +52,7 @@ def check():
     command('node','scripts/kit/kit.mjs','check','web')
     command('node','scripts/site.mjs','--check')
     command('node','--check','web/site.js')
+    command('node','scripts/check-history.mjs')
     command('node','--check','engine/studio/app.js')
     version = (ROOT/'VERSION').read_text().strip()
     need(re.fullmatch(r'\d+\.\d+\.\d+-rc\.\d+',version), 'unexpected version')
@@ -99,6 +100,13 @@ def check():
     locs=[n.text for n in ET.parse(WEB/'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
     need(locs==urls and BASE+'sitemap.xml' in (WEB/'robots.txt').read_text(),'sitemap')
     need(struct.unpack('>II',(WEB/'og.png').read_bytes()[16:24])==(1200,630),'card dimensions')
+    for name in ('LICENSE','NOTICE'):
+        need((WEB/name).read_bytes()==(WEB/(name+'.txt')).read_bytes(), 'legal copy mismatch')
+    need('noindex' in (WEB/'404.html').read_text(), 'error page indexing')
+    release='https://github.com/onerkoray/CohortFold/releases/download/v'+version+'/'
+    for file in ['SHA256SUMS',f'CohortFold-Source-{version}.zip',f'CohortFold-Web-{version}.zip']:
+        for path in [ROOT/'README.md',WEB/'guide.html']:
+            need(release+file in path.read_text(),f'missing release link in {path.name}')
     headers=json.loads((WEB/'vercel.json').read_text())['headers']
     rules={h["source"]:{x["key"]:x["value"] for x in h["headers"]} for h in headers}
     need('X-Robots-Tag' not in rules['/(.*)'] and 'noindex' in rules['/studio.html']['X-Robots-Tag'], 'index settings')
