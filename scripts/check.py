@@ -53,7 +53,8 @@ def check():
     command('node','scripts/site.mjs','--check')
     command('node','--check','web/site.js')
     command('node','scripts/check-history.mjs')
-    command('node','--check','engine/studio/app.js')
+    for script in ('app.js','workspace.js','history-ui.js'):
+        command('node','--check','engine/studio/'+script)
     version = (ROOT/'VERSION').read_text().strip()
     need(re.fullmatch(r'\d+\.\d+\.\d+-rc\.\d+',version), 'unexpected version')
     with tempfile.TemporaryDirectory() as dest:

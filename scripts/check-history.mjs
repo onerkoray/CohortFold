@@ -57,6 +57,8 @@ for(const actual of results){
   }
 }
 const counts=model.series(5);
+const preview=read("engine/studio/workspace.js").match(/^const previewCounts=(.*);$/m);
+assert.deepEqual(JSON.parse(preview[1]),counts,"Studio dashboard and homepage must agree");
 assert.deepEqual(counts.at(-1),[6,49,41],'Review the README, guide and product example');
 assert.ok(html.includes('<option selected>5</option>'));
 assert.ok(html.includes('id="combined">49</strong>') && html.includes('id="single">6</strong>'));

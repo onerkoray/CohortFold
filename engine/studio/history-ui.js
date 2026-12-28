@@ -1,4 +1,4 @@
-let timeline=null,hIndex=0,hEpoch=0,hBusy=false;
+let timeline=null,hIndex=0,hEpoch=0,hBusy=false,hStarted=false;
 const hDefault={size:120,widths:[12,9,15,8],shift:4,drift:2,seed:17,k:5,reuse:false};
 function hNumber(x){
  if(x===null||x===undefined)return null;
@@ -43,6 +43,13 @@ function hPlot(series){
    dot.append(S("title",{},"R"+(i+1)+" · "+pct(v)));svg.append(dot);
   });
  });
+ svg.onclick=e=>{
+  const matrix=svg.getScreenCTM();
+  if(!matrix)return;
+  const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
+  hIndex=Math.max(0,Math.min(series.length-1,Math.round((point.x-x(0))/(x(1)-x(0)))));
+  hRender();
+ };
  graph.replaceChildren(svg);
 }
 function hPairView(){
@@ -61,7 +68,7 @@ function hRender(){
   const a=E("article","metric");a.append(E("div","metric-label",label),E("div","metric-number",value),E("small",null,sub));return a;
  }));
  t("h-coverage",cohort?"Fixed cohort · "+cohort:"No common cohort");
- hPlot(series);
+ renderHistoryChart(series,cohort,min_k);
  $("h-select").replaceChildren(...series.map((r,i)=>{
   const button=E("button",i===hIndex?"primary":"secondary","R"+r.index);
   button.setAttribute("aria-pressed",String(i===hIndex));button.onclick=()=>{hIndex=i;hRender();$("h-select").children[i].focus({preventScroll:true})};return button;
@@ -80,6 +87,7 @@ function hRender(){
  hPairView();
 }
 function hClear(){
+ clearHistoryChart();
  hEpoch++;if(hBusy&&active)cancelActive();hBusy=false;timeline=null;
  for(const name of ["metrics","graph","select","detail","loss","links","table","pair","overlap","caption","coverage"])$("h-"+name).replaceChildren();
  $("h-file").value="";$("h-export").disabled=true;t("h-source","Analysis cleared. Run a scenario or inspect a native report.");
@@ -88,18 +96,18 @@ function hFill(p){
  for(const id of ["size","shift","drift","seed","k"])$("h-"+id).value=p[id];
  $("h-widths").value=p.widths.join(", ");$("h-reuse").value=p.reuse?"yes":"no";
 }
-async function hRun(p,file=false){
+async function hRun(p,file=false,initialIndex=null){
  if(active||hBusy){status("Wait for the current job or cancel it.","warn");return}
  const selected=file?$("h-file").files[0]:null;
  if(file&&!selected)return;
- hClear();hBusy=true;const e=hEpoch;t("h-source","Computing locally…");
+ hStarted=true;hClear();hBusy=true;const e=hEpoch;t("h-source","Computing locally…");
  try{
   if(file&&selected.size>2097152)throw new Error("input_byte_limit");
   const inputs=file?[await selected.arrayBuffer()]:[];
   if(e!==hEpoch)return;
   const result=await job(file?"history_inspect":"history",inputs,{params:p});
   if(e!==hEpoch)return;
-  timeline=result;hIndex=timeline.metrics.series.length-1;hRender();
+  timeline=result;hIndex=initialIndex??(timeline.metrics.series.length-1);hRender();
   t("h-source",file?"Private native report · Arithmetic checked only. Replay the original releases in the CLI for verification.":"Synthetic scenario · Age as the only quasi-identifier. Linked risk assumes known trajectories.");
   $("h-export").disabled=false;
  }catch(err){if(e===hEpoch){hClear();t("h-source","Rejected or cancelled. No report loaded.");reportError(err)}}

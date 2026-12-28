@@ -78,6 +78,7 @@ function restoreHistory(from,to){
 }
 function validPlan(){return state.planRev===state.rev&&state.plan?.status==="planned_not_executed"}
 function refreshOverview(){
+ renderPolicies();
  const cov=coverage(state.c,state.p),cycle=graphCycle(state.c);
  t("metric-tables",Object.keys(state.c.tables).length);t("metric-fields",cov.fields+" fields");
  t("metric-relations",Object.keys(state.c.relations).length);t("metric-dag",cycle?"Cyclic graph":"Acyclic dependency graph");
@@ -132,11 +133,16 @@ async function bindDigest(){
 }
 function navigate(tab,focus=true){
  const target=$("panel-"+tab);if(!target)return;
+ if(tab!=="overview")stopPreview();
  if(state.tab==="vault"&&tab!=="vault")clearVault();
  state.tab=tab;document.querySelectorAll(".page").forEach(p=>p.hidden=p!==target);
  document.querySelectorAll("#navigation [data-tab]").forEach(b=>{if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ const current=document.querySelector("#navigation [aria-current]");
+ if(current&&matchMedia("(max-width:760px)").matches){
+  $("navigation").scrollLeft=current.offsetLeft-$("navigation").offsetLeft-8;
+ }
  if(focus){$("title-"+tab).focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"})}
- if(tab==="history"&&!timeline&&!hBusy&&!active)hPreset(hDefault);
+ if(tab==="history"&&!hStarted&&!timeline&&!hBusy&&!active)hPreset(hDefault);
  if(tab==="graph")drawGraph();if(tab==="pareto"){renderSim();if(!state.sim&&!active){fillParams(defaultParams);runSimulation(defaultParams)}}
 }
 function ruleLabel(r){return !r?"Unmapped":r.kind==="pseudonymize"?"pseudonymize · "+r.namespace:r.kind==="bucket"?"bucket · "+r.width:r.kind}
@@ -145,19 +151,26 @@ function drawGraph(){
  const maxX=Math.max(700,...names.map(n=>pos[n].x+W+40)),maxY=Math.max(380,...names.map(n=>pos[n].y+H+40));
  svg.setAttribute("viewBox",camera.x+" "+camera.y+" "+(maxX/camera.z)+" "+(maxY/camera.z));
  svg.replaceChildren();const defs=S("defs"),marker=S("marker",{id:"dag-arrow",markerWidth:8,markerHeight:8,refX:7,refY:4,orient:"auto",markerUnits:"strokeWidth"});marker.append(S("path",{d:"M0 0 L8 4 L0 8 Z",class:"marker-arrow"}));defs.append(marker);svg.append(defs);
+ const connected=new Set([state.selectedTable]);
+ const trace=$("trace").checked;
+ for(const r of Object.values(state.c.relations)){
+  if(r.from_table===state.selectedTable)connected.add(r.to_table);
+  if(r.to_table===state.selectedTable)connected.add(r.from_table);
+ }
+ t("trace-summary",trace?shorten(state.selectedTable,20)+" · "+(connected.size-1)+" direct neighbors":"");
  const egroup=S("g",{"aria-hidden":"true"});
  for(const [id,r] of Object.entries(state.c.relations).sort(([a],[b])=>a.localeCompare(b))){
   const a=pos[r.from_table],b=pos[r.to_table];if(!a||!b)continue;
   let x1,y1,x2,y2,path;
   if(r.from_table===r.to_table){x1=a.x+W;y1=a.y+38;x2=a.x+W;y2=a.y+78;path="M"+x1+","+y1+" C"+(x1+75)+","+y1+" "+(x2+75)+","+y2+" "+x2+","+y2}
   else{const backwards=a.x>=b.x;x1=a.x+(backwards?0:W);y1=a.y+H/2;x2=b.x+(backwards?W:0);y2=b.y+H/2;const mid=(x1+x2)/2;path="M"+x1+","+y1+" C"+mid+","+y1+" "+mid+","+y2+" "+x2+","+y2}
-  egroup.append(S("path",{d:path,class:"edge"+(cycle?" cyclic":""),"marker-end":"url(#dag-arrow)"}));
+  egroup.append(S("path",{d:path,class:"edge"+(cycle?" cyclic":"")+(trace?(r.from_table===state.selectedTable||r.to_table===state.selectedTable?" traced":" dim"):""),"marker-end":"url(#dag-arrow)"}));
   egroup.append(S("text",{x:(x1+x2)/2,y:(y1+y2)/2-8,"text-anchor":"middle",class:"edge-label"},shorten(id,14)));
  }
  svg.append(egroup);
  for(const n of names){
   const table=state.c.tables[n],{x,y}=pos[n],count=Object.keys(table.columns).length;
-  const g=S("g",{transform:"translate("+x+" "+y+")",tabindex:"0",role:"button","aria-description":"Select table "+n+". Use arrow keys to move.","aria-pressed":n===state.selectedTable?"true":"false",class:"dag-node"+(n===state.selectedTable?" selected":""),"data-node":n});
+  const g=S("g",{transform:"translate("+x+" "+y+")",tabindex:"0",role:"button","aria-description":"Select table "+n+". Use arrow keys to move.","aria-pressed":n===state.selectedTable?"true":"false",class:"dag-node"+(n===state.selectedTable?" selected":trace&&connected.has(n)?" adjacent":""),"data-node":n});
   g.append(S("rect",{width:W,height:H,rx:9,class:"node-card"}),S("text",{x:14,y:26,class:"node-title"},shorten(n,24)),S("line",{x1:12,y1:40,x2:W-12,y2:40,class:"node-separator"}),
    S("text",{x:14,y:59,class:"node-key"},"PK  "+shorten(table.primary_key.join(", ")||"(none)",26)),
    S("text",{x:14,y:78,class:"node-meta"},count+" fields · "+Object.keys(table.columns).filter(k=>own(state.p.rules,n+"."+k)).length+" mapped"),
@@ -238,7 +251,7 @@ function refreshModel(){
  $("binding-note").className="notice"+(state.bound?"":" warn");t("binding-note",state.bound?"Contract digest bound. Policy changes still require compilation.":"Contract metadata changed: the previous policy digest binding is stale. Review and bind explicitly.");
 }
 function resetDemo(){
- hClear();
+ resetHistory();
  clearVault();
  state.epoch++;cancelActive();state.c=clone(sampleContract);state.p=clone(samplePolicy);state.bound=true;state.prior=[];state.future=[];state.positions=graphLayout(state.c);state.selectedTable="customers";state.selectedColumn="customer_id";state.editRelation=null;camera={x:0,y:0,z:1};invalidate();state.scan=null;state.evidence=null;state.sim=null;state.selectedCandidate=null;state.simDirty=false;
  ["scan-file","import-contract","import-policy","native-file"].forEach(id=>$(id).value="");renderEvidenceFiles();fillParams(defaultParams);refreshModel();renderScan(null);renderEvidence(null);renderSim();resetRelation();status("Synthetic demo reset. Prior workspace state and undo history cleared.");
@@ -255,7 +268,7 @@ async function runSimulation(p){
  const epoch=state.epoch;
  try{
   const r=await job("simulate",[],{params:p});if(epoch!==state.epoch)return;
-  state.sim=r;try{const current=simParams();state.simDirty=JSON.stringify({...current,widths:[...current.widths].sort((a,b)=>a-b)})!==JSON.stringify(r.params)}catch{state.simDirty=true}
+  state.sim=r;$("only-feasible").checked=false;try{const current=simParams();state.simDirty=JSON.stringify({...current,widths:[...current.widths].sort((a,b)=>a-b)})!==JSON.stringify(r.params)}catch{state.simDirty=true}
 state.selectedCandidate=r.pareto_frontier[0]||r.candidates[0]?.id;renderSim();refreshOverview();status("Synthetic simulation completed. "+r.feasible_count+" feasible candidates; "+r.pareto_frontier.length+" nondominated.");
  }catch(e){reportError(e)}
 }
@@ -281,8 +294,11 @@ function drawChart(){
    S("text",{x:left+width/2,y:326,class:"axis-title","text-anchor":"middle"},"Weighted utility loss →"),S("text",{x:16,y:top+height/2,transform:"rotate(-90 16 "+(top+height/2)+")",class:"axis-title","text-anchor":"middle"},"Mean match risk →"));
  for(const c of points){
   const x=X(c.objectives.at(-1)),y=Y(c.objectives[0]),selected=c.id===state.selectedCandidate;
+  if(selected){
+   svg.append(S("path",{d:"M"+left+" "+y+"H"+x+"V"+(top+height),class:"crosshair"}));
+  }
   const cls=c.pareto?"frontier":c.status==="constraints_met_not_approval"?"feasible":"failed";
-  const point=S("circle",{cx:x,cy:y,r:selected?8:6.5,class:"chart-point "+cls+(selected?" selected":""),tabindex:"0",role:"button","aria-label":candidateLabel(c)+", mean risk "+pct(c.objectives[0])+", utility loss "+pct(c.objectives.at(-1))+", "+candidateState(c),"data-candidate":c.id});
+  const point=S("circle",{cx:x,cy:y,r:selected?8:6.5,"aria-pressed":String(selected),class:"chart-point "+cls+(selected?" selected":""),tabindex:"0",role:"button","aria-label":candidateLabel(c)+", mean risk "+pct(c.objectives[0])+", utility loss "+pct(c.objectives.at(-1))+", "+candidateState(c),"data-candidate":c.id});
   point.append(S("title",{},candidateLabel(c)+" · "+pct(c.objectives[0])+" risk · "+pct(c.objectives.at(-1))+" loss"));
   point.addEventListener("click",()=>pickCandidate(c.id));point.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pickCandidate(c.id);[...svg.querySelectorAll("[data-candidate]")].find(n=>n.dataset.candidate===c.id)?.focus()}});
   svg.append(point);if(selected)svg.append(S("text",{x:Math.min(left+width-6,Math.max(left+6,x)),y:Math.max(top+11,y-12),class:"point-label","text-anchor":"middle"},shorten(candidateLabel(c),24)));
@@ -294,7 +310,9 @@ function renderCandidateTable(){
  if(state.sortLoss)candidates.sort((a,b)=>(a.objectives?.at(-1)??Infinity)-(b.objectives?.at(-1)??Infinity)||a.id.localeCompare(b.id));
  if(!candidates.length){const tr=E("tr"),td=E("td","muted","No candidates in this view.");td.colSpan=7;tr.append(td);box.append(tr);return}
  for(const c of candidates){
-  const tr=E("tr",c.id===state.selectedCandidate?"selected":""),first=E("td"),btn=E("button",null,c.id.replace("candidate_","#"));btn.type="button";btn.setAttribute("aria-label","Inspect "+c.id);btn.addEventListener("click",()=>pickCandidate(c.id));first.append(btn);tr.append(first);
+  const tr=E("tr",c.id===state.selectedCandidate?"selected":""),first=E("td"),btn=E("button",null,c.id.replace("candidate_","#"));btn.type="button";btn.setAttribute("aria-label",btn.textContent+" · Inspect "+c.id);btn.setAttribute("aria-pressed",String(c.id===state.selectedCandidate));btn.addEventListener("click",()=>{
+   pickCandidate(c.id);$("candidate-table").querySelector("button[aria-pressed=true]")?.focus({preventScroll:true});
+  });first.append(btn);tr.append(first);
   for(const v of [candidateLabel(c),c.min_k??"—",pct(c.objectives?.[0]),pct(c.objectives?.[1]),pct(c.objectives?.at(-1))])tr.append(E("td",null,v));
   tr.append(E("td","status-cell "+candidateColor(c),candidateState(c)));box.append(tr);
  }
@@ -304,6 +322,7 @@ function metricTiles(items,cls="metric-detail"){
 }
 function renderCandidateDetail(){
  const c=state.sim?.candidates.find(x=>x.id===state.selectedCandidate),box=$("candidate-detail");box.replaceChildren();
+ updateSelection(c);
  if(!c){tag("selected-tag","—");box.textContent="Select a point or table row.";$("apply-candidate").disabled=true;return}
  tag("selected-tag",candidateState(c),candidateColor(c));box.append(E("strong",null,candidateLabel(c)),metricTiles([["Minimum k",c.min_k??"—"],["Mean match risk",pct(c.objectives?.[0])],["Max match risk",pct(c.objectives?.[1])],["Weighted loss",pct(c.objectives?.at(-1))]]));
  if(c.reason?.length)box.append(E("p","amber small","Constraints: "+c.reason.join(", ")));
@@ -412,7 +431,11 @@ dag.addEventListener("pointermove",e=>{
 for(const evt of ["pointerup","pointercancel","lostpointercapture"])dag.addEventListener(evt,()=>{drag=null});
 $("sim-form").addEventListener("input",()=>{if(state.sim?.protocol===SIM_PROTOCOL){state.simDirty=true;renderCandidateDetail();t("sim-source",SCENARIOS[state.sim.params.scenario]+" · previous settings; run again")}}); 
 form("sim-form",()=>runSimulation(simParams()));action("restore-simulation",()=>{fillParams(defaultParams);runSimulation(defaultParams)});
-$("only-feasible").addEventListener("change",()=>{drawChart();renderCandidateTable()});action("sort-candidate",()=>{state.sortLoss=!state.sortLoss;t("sort-candidate",state.sortLoss?"Sort by candidate ID":"Sort by utility loss");renderCandidateTable()});
+$("only-feasible").addEventListener("change",()=>{
+ const visible=state.sim?.candidates.filter(c=>!$("only-feasible").checked||c.status==="constraints_met_not_approval")||[];
+ if(!visible.some(c=>c.id===state.selectedCandidate))state.selectedCandidate=visible[0]?.id;
+ drawChart();renderCandidateTable();renderCandidateDetail();
+});action("sort-candidate",()=>{state.sortLoss=!state.sortLoss;t("sort-candidate",state.sortLoss?"Sort by candidate ID":"Sort by utility loss");renderCandidateTable()});
 $("compare-a").addEventListener("change",renderComparison);$("compare-b").addEventListener("change",renderComparison);
 action("apply-candidate",()=>{
  const c=state.sim?.candidates.find(x=>x.id===state.selectedCandidate);
@@ -421,7 +444,7 @@ action("apply-candidate",()=>{
 });
 action("import-native-button",()=>$("native-file").click());
 $("native-file").addEventListener("change",async()=>{
- const epoch=state.epoch;try{const b=await fileBytes("native-file",4*1024*1024);if(epoch!==state.epoch)return;const r=await job("inspect",[b]);if(epoch!==state.epoch)return;state.sim=r;state.simDirty=false;state.selectedCandidate=r.pareto_frontier[0]||r.candidates[0].id;renderSim();status("Native report objective and frontier consistency checked. No semantic replay.","warn")}catch(e){reportError(e)}finally{$("native-file").value=""}
+ const epoch=state.epoch;try{const b=await fileBytes("native-file",4*1024*1024);if(epoch!==state.epoch)return;const r=await job("inspect",[b]);if(epoch!==state.epoch)return;state.sim=r;$("only-feasible").checked=false;state.simDirty=false;state.selectedCandidate=r.pareto_frontier[0]||r.candidates[0].id;renderSim();status("Native report objective and frontier consistency checked. No semantic replay.","warn")}catch(e){reportError(e)}finally{$("native-file").value=""}
 });
 form("scan-form",async()=>{const epoch=state.epoch,op=$("scan-format").value;try{const b=await fileBytes("scan-file",8*1024*1024);if(epoch!==state.epoch)return;const r=await job(op,[b]);if(epoch!==state.epoch)return;renderScan(r);status(r.status==="scan_completed_not_release_approval"?"Local scan completed. Review aggregate results.":"Rust scan rejected the input.",r.status==="scan_completed_not_release_approval"?"":"error")}catch(e){if(epoch!==state.epoch)return;renderScan({status:"error",code:safeError(e)});throw e}});
 action("scan-demo",()=>{const epoch=state.epoch;job("jsonl",[from64(DEMO.scan)]).then(r=>{if(epoch===state.epoch){renderScan(r);status("Synthetic candidate scan completed.")}}).catch(e=>{if(epoch===state.epoch)reportError(e)})});
@@ -451,7 +474,7 @@ window.addEventListener("pagehide",()=>cancelActive());
 renderEvidenceFiles();refreshModel();resetRelation();fillParams(defaultParams);renderSim();
 
 function adoptPair(c,p,r){
- hClear();
+ resetHistory();
  // Replace only on successful validation. Do not retain old private work in history.
  state.epoch++;state.c=c;state.p=p;state.bound=true;state.prior=[];state.future=[];state.plan=r;state.rev++;state.planRev=state.rev;state.positions=graphLayout(c);camera={x:0,y:0,z:1};state.editRelation=null;syncPositions();state.scan=null;state.evidence=null;state.sim=null;state.selectedCandidate=null;state.simDirty=false;renderScan(null);renderEvidence(null);renderSim();refreshModel();resetRelation();
 }

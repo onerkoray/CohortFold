@@ -12,8 +12,13 @@
 <a class="skip" href="#workspace">Skip to workspace</a>
 <header class="topbar">
  <div class="brand"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171d"/><path d="M23 8H8v16h15" fill="none" stroke="#91a5ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 10v12l10-6z" fill="#7d93f0"/><circle cx="24" cy="16" r="3" fill="#e4a347"/></svg><span>CohortFold <b>Studio</b></span><span class="brand-sub">Release engineering</span></div>
- <div class="top-actions"><span class="status-pill local"><span class="dot"></span>Local session</span><span class="version">1.0.0-rc.1</span><a class="quiet" href="index.html">Home</a><button id="theme" class="quiet" type="button" aria-label="Switch color theme">Light</button></div>
+ <div class="top-actions"><span class="status-pill local"><span class="dot"></span>Local session</span><span class="version">1.0.0-rc.1</span><a class="quiet" href="index.html">Home</a><button class="secondary jump" type="button" id="jump" aria-haspopup="dialog">Jump to <kbd>⌘ / Ctrl K</kbd></button><button id="theme" class="quiet" type="button" aria-label="Switch color theme">Light</button></div>
 </header>
+<dialog id="switcher" aria-labelledby="switch-title">
+ <div class="panel-head"><h2 id="switch-title">Jump to a workspace</h2><button id="jump-close" class="secondary">Close</button></div>
+ <input id="jump-query" type="search" placeholder="Search sections" aria-label="Search sections" autocomplete="off" autofocus>
+ <div id="jump-list"></div><p class="small muted" id="jump-hint">Use ↑ and ↓ to move, Enter to open, Esc to close.</p>
+</dialog>
 <div class="shell">
  <aside class="sidebar">
   <div class="sidebar-heading">Workspace</div>
@@ -33,12 +38,31 @@
  <main id="workspace" tabindex="-1">
   <div id="global-status" class="notice compact" role="status" aria-live="polite"><span class="dot"></span><span>Local workspace ready. No files uploaded.</span></div>
   <section id="panel-overview" class="page" aria-labelledby="title-overview">
-   <div class="page-heading"><div><div class="eyebrow">Workspace / Overview</div><h1 id="title-overview" tabindex="-1">Release workspace</h1><p class="muted">Inspect metadata, plan transformations, evaluate synthetic trade-offs and verify evidence.</p></div><button id="overview-compile" class="primary" type="button">Validate &amp; compile</button></div>
+   <div class="page-heading"><div><div class="eyebrow">Workspace / Overview</div><h1 id="title-overview" tabindex="-1">Release workspace</h1><p class="muted">Review field policies, explore linked releases and compile a local plan.</p></div><button id="overview-compile" class="primary" type="button">Validate &amp; compile</button></div>
    <div class="metrics">
     <article class="metric"><div class="metric-label">Tables</div><div id="metric-tables" class="metric-number">2</div><small id="metric-fields">7 fields</small></article>
     <article class="metric"><div class="metric-label">Relations</div><div id="metric-relations" class="metric-number">1</div><small id="metric-dag">DAG</small></article>
     <article class="metric"><div class="metric-label">Policy coverage</div><div id="metric-coverage" class="metric-number">7/7</div><small>Explicit rules</small></article>
     <article class="metric"><div class="metric-label">Planner gate</div><div id="metric-gate" class="metric-number gate">Draft</div><small id="metric-binding">Contract binding</small></article>
+   </div>
+   <div class="overview-analysis">
+    <article class="panel preview">
+     <div class="panel-head"><h2>Release history</h2><button class="text-action" id="preview-open">Open history →</button></div>
+     <p class="small muted">Synthetic example · 108 members in all four releases</p>
+     <div class="readout"><div>Linked releases <strong id="preview-linked"></strong></div><div>This release <strong id="preview-single"></strong></div></div>
+     <div id="preview-chart" class="count-chart"></div>
+     <div class="preview-transport"><button id="preview-play" class="secondary" aria-label="Play release history"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/><path d="M3 2H7V14H3ZM9 2H13V14H9Z"/></svg></button>
+     <div id="preview-releases" role="group" aria-label="Synthetic release"></div></div>
+     <p class="small muted" role="status" id="preview-note"></p>
+    </article>
+    <article class="panel policy">
+     <div class="panel-head"><h2>Field policies</h2><button class="text-action" data-go="graph">Open graph →</button></div>
+     <p class="small muted" id="policy-caption"></p>
+     <div id="policy-strip" aria-hidden="true"></div>
+     <div id="policy-filters" role="group" aria-label="Filter by policy action"></div>
+     <div class="panel-head"><h3 id="field-title">Fields</h3><button class="text-action" id="policy-all">Show all</button></div>
+     <div id="policy-fields" aria-labelledby="field-title" role="group"></div>
+    </article>
    </div>
    <div class="grid-overview">
     <article class="panel"><div class="panel-head"><div><h2>Release workflow</h2><p class="muted small">Local review, not release approval</p></div></div>
@@ -61,6 +85,7 @@
    <div class="notice" id="binding-note">The imported policy is bound to the exact contract. Changes require explicit review and rebinding.</div>
    <div class="graph-layout">
     <article class="panel canvas-panel"><div class="panel-head"><div><h2>Relational DAG</h2><p id="graph-label" class="small muted">Child FK → parent PK</p></div><div class="actions"><button id="zoom-out" class="secondary icon-btn" aria-label="Zoom out">−</button><span id="zoom-value" class="mono muted">100%</span><button id="zoom-in" class="secondary icon-btn" aria-label="Zoom in">+</button><button id="fit" class="secondary">Fit / reset</button></div></div>
+     <div class="trace-tools"><label class="inline-label"><input type="checkbox" id="trace"> Highlight connected tables</label><span id="trace-summary" class="small muted" role="status"></span></div>
      <div class="graph-scroll" id="graph-scroll"><svg id="dag" viewBox="0 0 700 420" role="group" aria-label="Interactive relational dependency graph"></svg></div>
      <div class="canvas-footer"><span><span class="graph-dot"></span>Table · click or keyboard-select</span><span>Drag to reposition · arrows for keyboard move</span></div>
      <div id="relation-list" class="relation-list"></div>
@@ -105,6 +130,10 @@
      <div class="panel-head"><div><h2>Pareto projection</h2><p id="sim-source" class="muted small">Synthetic simulation</p></div><span id="sim-tag" class="tag">Not run</span></div>
      <div class="sim-summary"><div><small>Candidates</small><strong id="sim-count">—</strong></div><div><small>Feasible</small><strong id="sim-feasible">—</strong></div><div><small>Nondominated</small><strong id="sim-frontier">—</strong></div><div><small>Rows</small><strong id="sim-rows">—</strong></div></div>
      <div id="chart-container"><svg id="pareto-chart" viewBox="0 0 660 340" role="group" aria-label="Scatter plot of utility loss and mean match risk"></svg></div>
+     <div class="selection" id="sim-focus" hidden>
+      <div id="sim-readout" role="status"></div>
+      <div class="actions"><button id="set-a" class="secondary">Set A</button><button id="set-b" class="secondary">Set B</button><button id="view-comparison" class="text-action">Compare ↓</button></div>
+     </div>
      <div class="legend"><span><i class="legend-front"></i>Pareto</span><span><i class="legend-ok"></i>Feasible dominated</span><span><i class="legend-bad"></i>Infeasible</span></div>
      <p class="small muted">2D projection only. Dominance compares every exact objective, including maximum match risk. Select a point to inspect it.</p>
     </article>
@@ -114,7 +143,7 @@
    </article>
    <div class="grid-two">
     <article class="panel"><div class="panel-head"><h2>Selected candidate</h2><span class="tag" id="selected-tag">—</span></div><div id="candidate-detail" class="muted">Select a point or table row.</div><button id="apply-candidate" class="primary" disabled>Apply bucket width to draft</button><p id="apply-note" class="small muted">Only the unchanged synthetic contract and compatible policy qualify. Application invalidates the compiled plan.</p></article>
-    <article class="panel"><div class="panel-head"><h2>Compare two candidates</h2></div><div class="form-grid"><label>Scenario A<select id="compare-a"></select></label><label>Scenario B<select id="compare-b"></select></label></div><div id="comparison" class="muted">Run a simulation first.</div></article>
+    <article class="panel"><div class="panel-head"><h2 id="compare-heading" tabindex="-1">Compare two candidates</h2></div><div class="form-grid"><label>Scenario A<select id="compare-a"></select></label><label>Scenario B<select id="compare-b"></select></label></div><div id="comparison" class="muted">Run a simulation first.</div></article>
    </div>
    <p class="notice small">Metrics model declared known inclusion and exact-match classes. They are not population re-identification probabilities, differential privacy, or release authorization. Imported native reports are checked for objective/frontier consistency only, not semantic replay.</p>
   </section>

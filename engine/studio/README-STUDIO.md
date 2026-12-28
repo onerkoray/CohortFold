@@ -6,19 +6,34 @@ directly. No server, sign-in, install or network is required. If your browser
 does not support the required WASM/WebCrypto features, the affected operation
 fails closed; Chromium is tested, other browser engines are not yet validated.
 
-1. Overview: validate and compile the synthetic contract using real Rust WASM.
-2. Contract & DAG: select a graph node, edit fields and ordered keys, add
-   relations; review/rebind the contract digest after metadata edits; compile
-   again. Old plans are invalidated automatically.
-3. Pareto Lab: run an exact synthetic scenario, select points or compare two
-   candidates; adjust parameters and rerun. Import the provided synthetic
-   Phase 4 native report from examples/ for inspection. Applying a feasible
-   compatible width changes the draft only.
-4. Scan/Evidence: use the demo or select trusted local files; signatures require
-   an independently trusted raw 32-byte public key.
-5. Artifacts: import a valid raw contract/policy pair or export your draft,
-   compiled plan, simulation report and native analysis spec. Treat these as
-   private. The workspace does not automatically persist or upload files.
+## Working in Studio
+
+Open **Jump to** or press Ctrl+K (⌘K on macOS) outside an input to find a
+section. Use the arrow keys and Enter to navigate. Escape closes the dialog
+or stops playback. Search covers only section names.
+
+1. **Overview** plays a fixed synthetic example for the 108 people present
+   in all four releases. The chart never displays an imported report.
+   **Open history** carries over the selected release on the first run.
+   A loaded analysis takes precedence. Field policies reflect the current
+   draft. Filter by action and select a field to open its editor.
+2. **Contract & DAG** highlights the selected table and its immediate
+   neighbors when **Highlight connected tables** is enabled. Review and
+   rebind the contract digest after metadata changes. Compile again with
+   the Rust WASM planner. A successful plan does not execute a release.
+3. **Pareto Lab** runs synthetic scenarios. Select a point or a row, choose
+   **Set A** or **Set B**, then select **Compare**. The plot shows two
+   dimensions. The frontier uses every objective. Only an explicit apply
+   action on a compatible feasible candidate changes the draft.
+4. **Release history** switches between risk and loss rates and counts of
+   people in small groups. With no common members, linked counts are
+   undefined. Changing the chart view does not alter the report.
+5. **Record scanner** and **Evidence** accept synthetic samples. Signature
+   verification requires an independently trusted raw 32-byte public key.
+6. **Local vault** clears its inputs and receipt when you leave the section.
+7. **Artifacts** imports a raw contract and policy pair or exports the draft,
+   plan, simulation report and native analysis spec. Treat those files as
+   private. Only the color theme is retained as a browser preference.
 
 Browser work implements bounded planning/scanning and independent evidence
 verification; actual Arrow/Parquet transforms, broader risk analysis, signing

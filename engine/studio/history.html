@@ -21,10 +21,11 @@
      <div class="actions"><button id="h-repeat" class="quiet">Repeat QI &amp; key</button><button id="h-disjoint" class="quiet">No overlap</button></div>
      <p class="muted small">Use 2–12 widths from 2 to 60 years. Replacements shift the cohort by this many people each wave. Token equality is simulated.</p>
     </article>
-    <article class="panel"><div class="panel-head"><h2>Risk over time</h2><span id="h-coverage" class="tag"></span></div>
-     <div class="h-legend"><span>Current wave</span><span>Linked history</span><span>Workload loss</span></div>
-     <div id="h-graph"></div>
-     <p class="muted small">Risk uses the same people in every wave and assumes linked observations. Workload loss uses each entire wave. Select a release to inspect the counts.</p>
+    <article class="panel"><div class="panel-head"><h2>Release trends</h2><span id="h-coverage" class="tag"></span></div>
+     <div hidden id="h-modes" role="group" aria-label="History chart"><button class="secondary" id="h-risk" aria-pressed="true">Risk &amp; loss</button><button class="secondary" id="h-count" aria-pressed="false">Small groups</button></div>
+     <div class="h-legend" id="h-legend"><span>Current wave</span><span>Linked history</span><span>Workload loss</span></div>
+     <div id="h-graph" tabindex="0" role="region" aria-label="Release trend chart"></div>
+     <div class="readout" id="h-readout" hidden></div><p class="muted small" id="h-explain" role="status">Risk uses the same people in every wave and assumes linked observations. Workload loss uses each entire wave. Select a release to inspect the counts.</p>
      <div id="h-select" class="actions"></div>
     </article>
    </div>

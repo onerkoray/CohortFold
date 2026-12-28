@@ -14,11 +14,12 @@ def build(wasm_path,out):
  worker='"use strict";\nconst WASM_BASE64='+json.dumps(b64(wasm))+';\n'+(ROOT/"portable/engine.js").read_text()+read("simulation.js")+read("history.js")+read("vault.js")+read("worker.js")
  examples={"contract":"contract.json","policy":"policy.json","spec":"analysis-spec.json","scan":"synthetic-scan.jsonl","envelope":"evidence-wire-vector/public-envelope.json","key":"evidence-wire-vector/test-public.pub"}
  demo={key:b64((ROOT/"examples"/p).read_bytes()) for key,p in examples.items()}
- script='"use strict";\nconst WORKER_BASE64='+json.dumps(b64(worker.encode()))+';\nconst DEMO='+json.dumps(demo,separators=(",",":"))+';\nconst SIM_PROTOCOL="zeroleak-studio-simulation-v1";const SCENARIOS='+json.dumps({"balanced":"Balanced retail cohort","clustered":"Clustered customer ages","sparse":"Sparse customer ages"})+';\n'+read("model.js")+read("app.js")+read("vault-ui.js")+read("history-ui.js")
- if "</script" in script.lower() or "</style" in style.lower():raise SystemExit("Unsafe embed")
+ script='"use strict";\nconst WORKER_BASE64='+json.dumps(b64(worker.encode()))+';\nconst DEMO='+json.dumps(demo,separators=(",",":"))+';\nconst SIM_PROTOCOL="zeroleak-studio-simulation-v1";const SCENARIOS='+json.dumps({"balanced":"Balanced retail cohort","clustered":"Clustered customer ages","sparse":"Sparse customer ages"})+';\n'+read("model.js")+read("app.js")+read("vault-ui.js")+read("history-ui.js")+"\n"+read("workspace.js")
+ studio_style=style+"\n"+read("workspace.css")
+ if "</script" in script.lower() or "</style" in studio_style.lower():raise SystemExit("Unsafe embed")
  base="default-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'none'; font-src data:; media-src 'none'; manifest-src 'none'; frame-src 'none';"
- csp=base+f" script-src 'sha256-{digest(script)}' 'wasm-unsafe-eval'; style-src 'sha256-{digest(style)}'; worker-src blob:;"
- html=read("template.html").replace("{{HISTORY}}",read("history.html")).replace("{{CSP}}",csp).replace("{{STYLE}}",style).replace("{{SCRIPT}}",script)
+ csp=base+f" script-src 'sha256-{digest(script)}' 'wasm-unsafe-eval'; style-src 'sha256-{digest(studio_style)}'; worker-src blob:;"
+ html=read("template.html").replace("{{HISTORY}}",read("history.html")).replace("{{CSP}}",csp).replace("{{STYLE}}",studio_style).replace("{{SCRIPT}}",script)
  out.mkdir(parents=True,exist_ok=True)
  (out/"ZeroLeak-Studio.html").write_bytes(html.encode())
  home_style=style+read("home.css")

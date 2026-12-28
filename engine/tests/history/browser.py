@@ -16,7 +16,7 @@ def main():
         checks.append(label);print("PASS",label,flush=True)
     with sync_playwright() as pw:
         b=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"),args=["--no-sandbox"])
-        ctx=b.new_context(offline=True,accept_downloads=True,viewport={"width":1440,"height":1100},service_workers="block")
+        ctx=b.new_context(offline=True,color_scheme="dark",accept_downloads=True,viewport={"width":1440,"height":1100},service_workers="block")
         page=ctx.new_page();errors=[];requests=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("request",lambda r:requests.append(r.url.split(":")[0]))
@@ -38,6 +38,10 @@ def main():
         check("interval candidates shown","7464" in txt("links") and "116" in txt("links") and "6 units" in txt("caption"))
         check("all pairs",el("pair").locator("option").count()==6)
         check("complete chart",el("graph").locator("circle").count()==12)
+        el("count").click()
+        check("default linked count chart","41 of 49" in txt("explain") and el("graph").locator("circle").count()==8)
+        el("risk").click()
+        check("switching chart keeps report","27.78%" in txt("metrics") and not el("export").is_disabled())
         if args.screen:page.screenshot(path=str(args.screen),full_page=True)
         el("select").locator("button").first.click()
         check("selection recomputes summary","R1" in txt("detail-title") and "0.00 pp" in txt("metrics"))
@@ -47,6 +51,8 @@ def main():
         check("repeated labels","0.00 pp" in txt("metrics") and "100.00%" in txt("links"))
         el("disjoint").click();wait()
         check("empty cohort stays unknown","No person" in txt("detail") and "—" in txt("metrics"))
+        el("count").click()
+        check("no invented zero counts without overlap","undefined" in txt("explain") and not el("graph").locator("svg").count())
         el("widths").fill("3, 6, 9")
         check("edits invalidate export",el("export").is_disabled() and not txt("metrics"))
         el("shift").fill("6");el("run").click();wait()
@@ -56,6 +62,11 @@ def main():
         check("out of range refused",el("export").is_disabled())
         upload(json.dumps(reference).encode());wait()
         check("native inspection boundary","Arithmetic checked only" in txt("source") and "2026-04-01" in txt("table"))
+        tab=lambda name:page.locator('[data-tab="'+name+'"]').click()
+        tab("overview")
+        check("private history stays out of overview","2026-04-01" not in page.locator("#panel-overview").text_content())
+        page.locator("#preview-open").click()
+        check("overview preserves imported analysis","Arithmetic checked only" in txt("source"))
         check("inspection export marked",download()["status"]=="history_inspected_only")
         for label,raw in [("duplicate",b'{"a":1,"a":2}'),("extra field",json.dumps({**reference,"raw":"HISTORY-CANARY"}).encode()),
                           ("oversize",b" "*2097153),("malformed",b"bad")]:
