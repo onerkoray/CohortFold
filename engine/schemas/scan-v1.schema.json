@@ -1,0 +1,554 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZeroLeak scan result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "detector_profile": {
+      "const": "2026-12-26.1"
+    },
+    "status": {
+      "const": "scan_completed_not_release_approval"
+    },
+    "format": {
+      "enum": [
+        "csv",
+        "tsv",
+        "semicolon",
+        "jsonl",
+        "text"
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "input_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "row_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cell_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "input_bytes",
+        "rows",
+        "row_bytes",
+        "cell_bytes",
+        "columns"
+      ]
+    },
+    "input_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fields_scanned": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "value_cells": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "null_cells": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "candidates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "iban": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "payment_card": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "ipv4": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "secret_marker": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "us_ssn": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "uk_nino": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "br_cpf": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "br_cnpj": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "za_id": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "in_pan": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "cn_id": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "tr_id": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "unicode_obfuscation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "spreadsheet_formula": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        },
+        "sensitive_field": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pattern": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "context",
+            "pattern",
+            "format",
+            "checksum"
+          ]
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "detector_profile",
+    "status",
+    "format",
+    "limits",
+    "input_bytes",
+    "rows",
+    "fields_scanned",
+    "value_cells",
+    "null_cells",
+    "candidates",
+    "limitations"
+  ]
+}

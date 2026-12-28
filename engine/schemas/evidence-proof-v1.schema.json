@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "properties": {
+    "protocol": {
+      "const": "zeroleak-evidence-v1"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "artifact_id": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8191
+    },
+    "siblings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "minItems": 0,
+      "maxItems": 14
+    }
+  },
+  "required": [
+    "protocol",
+    "evidence_id",
+    "artifact_id",
+    "index",
+    "siblings"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZeroLeak evidence-proof v1"
+}

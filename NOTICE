@@ -1,0 +1,16 @@
+CohortFold · 1.0.0-rc.1
+Original code and documentation are covered by Apache License 2.0 unless
+otherwise indicated. The ZeroLeak engine retains engine/NOTICE.
+Rust and WASM notices are under engine/dist/third-party-notices.
+Inter and JetBrains Mono use SIL OFL 1.1. See engine/studio/fonts.
+29 December 2026. This edition changes packaging, documentation, navigation
+and the Studio assembly. It omits the optional empirical study and its data
+products. Runtime versions and wire formats have not changed.
+
+The 29 December 2026 presentation update changes accessibility, theme
+selection, navigation, project documentation and release checks.
+The site kit JavaScript and CSS are MIT licensed. Its profile catalogue,
+personal text, logos and artwork remain reserved to their owner.
+Keep the accompanying scope notice, MIT terms, OFL notices, and all
+third-party notices with redistributed material. For the site see
+web/KIT-SCOPE.txt and web/KIT-LICENSE.txt.

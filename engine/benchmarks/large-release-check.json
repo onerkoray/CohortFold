@@ -1,0 +1,18 @@
+{
+  "protocol": "large-release-check-v1",
+  "engine": "0.3.0-preview.1",
+  "input_format": "parquet",
+  "output_format": "arrow",
+  "rows": {
+    "customers": 100000,
+    "orders": 1000000
+  },
+  "status": "transformed_and_verified_not_release_approval",
+  "source_hash_verification": "PASS",
+  "output_hash_verification": "PASS",
+  "committed_after_internal_independent_replay": true,
+  "input_bytes": 6973675,
+  "output_bytes": 97441613,
+  "measurement_note": "Observed committed manifest and separately recomputed both sets of file hashes. No wall time/RSS claimed here; standalone repeat process measured separately if completed.",
+  "standalone_timed_repeat": "NOT COMPLETED (stopped after confirmed committed release and independent file digest checks)"
+}

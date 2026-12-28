@@ -1,0 +1,141 @@
+{
+  "protocol": "stream-benchmark-v1",
+  "platform": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "logical_cpus": 9
+  },
+  "engine_version": "0.2.0-preview.1",
+  "workload": "Synthetic 4-field rows; one reserved .test address per row; no actual records.",
+  "measurement": "Cold process for each trial; filesystem cache not cleared; scanner initialization included; wall/CPU time and wait4 peak RSS; generation excluded.",
+  "scenarios": [
+    {
+      "format": "csv",
+      "rows": 100000,
+      "bytes": 12090027,
+      "trials": [
+        {
+          "seconds": 0.445986,
+          "cpu_seconds": 0.444906,
+          "peak_rss_kib": 12288,
+          "mib_per_second": 25.8527,
+          "rows_per_second": 224222.5
+        },
+        {
+          "seconds": 0.398785,
+          "cpu_seconds": 0.398425,
+          "peak_rss_kib": 12416,
+          "mib_per_second": 28.9127,
+          "rows_per_second": 250761.8
+        },
+        {
+          "seconds": 0.578931,
+          "cpu_seconds": 0.571744,
+          "peak_rss_kib": 12416,
+          "mib_per_second": 19.9159,
+          "rows_per_second": 172732.2
+        }
+      ],
+      "median_seconds": 0.445986,
+      "median_mib_per_second": 25.8527,
+      "median_rows_per_second": 224222.5,
+      "max_peak_rss_kib": 12416
+    },
+    {
+      "format": "csv",
+      "rows": 1000000,
+      "bytes": 120900027,
+      "trials": [
+        {
+          "seconds": 4.639073,
+          "cpu_seconds": 4.611957,
+          "peak_rss_kib": 12416,
+          "mib_per_second": 24.8539,
+          "rows_per_second": 215560.3
+        },
+        {
+          "seconds": 4.590505,
+          "cpu_seconds": 4.564219,
+          "peak_rss_kib": 12416,
+          "mib_per_second": 25.1169,
+          "rows_per_second": 217840.9
+        },
+        {
+          "seconds": 4.081536,
+          "cpu_seconds": 4.055998,
+          "peak_rss_kib": 12416,
+          "mib_per_second": 28.249,
+          "rows_per_second": 245005.8
+        }
+      ],
+      "median_seconds": 4.590505,
+      "median_mib_per_second": 25.1169,
+      "median_rows_per_second": 217840.9,
+      "max_peak_rss_kib": 12416
+    },
+    {
+      "format": "jsonl",
+      "rows": 100000,
+      "bytes": 16590000,
+      "trials": [
+        {
+          "seconds": 0.586688,
+          "cpu_seconds": 0.584887,
+          "peak_rss_kib": 12416,
+          "mib_per_second": 26.9674,
+          "rows_per_second": 170448.4
+        },
+        {
+          "seconds": 0.635924,
+          "cpu_seconds": 0.621621,
+          "peak_rss_kib": 12416,
+          "mib_per_second": 24.8795,
+          "rows_per_second": 157251.4
+        },
+        {
+          "seconds": 0.429728,
+          "cpu_seconds": 0.429381,
+          "peak_rss_kib": 12416,
+          "mib_per_second": 36.8173,
+          "rows_per_second": 232705.1
+        }
+      ],
+      "median_seconds": 0.586688,
+      "median_mib_per_second": 26.9674,
+      "median_rows_per_second": 170448.4,
+      "max_peak_rss_kib": 12416
+    },
+    {
+      "format": "jsonl",
+      "rows": 1000000,
+      "bytes": 165900000,
+      "trials": [
+        {
+          "seconds": 4.601755,
+          "cpu_seconds": 4.592613,
+          "peak_rss_kib": 12416,
+          "mib_per_second": 34.3814,
+          "rows_per_second": 217308.4
+        },
+        {
+          "seconds": 4.66027,
+          "cpu_seconds": 4.649475,
+          "peak_rss_kib": 12416,
+          "mib_per_second": 33.9497,
+          "rows_per_second": 214579.8
+        },
+        {
+          "seconds": 7.124908,
+          "cpu_seconds": 7.09762,
+          "peak_rss_kib": 12416,
+          "mib_per_second": 22.2058,
+          "rows_per_second": 140352.7
+        }
+      ],
+      "median_seconds": 4.66027,
+      "median_mib_per_second": 33.9497,
+      "median_rows_per_second": 214579.8,
+      "max_peak_rss_kib": 12416
+    }
+  ]
+}

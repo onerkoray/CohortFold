@@ -1,0 +1,186 @@
+{
+  "checks": 87,
+  "passed": [
+    "AES-256-GCM known answer",
+    "HMAC-SHA256 RFC 4231 case 1",
+    "PBKDF2 reference comparison",
+    "passphrase short",
+    "passphrase oversize",
+    "passphrase blank",
+    "passphrase newline",
+    "passphrase null",
+    "fresh IDs salts nonces and encrypted bodies",
+    "no cleartext sentinel or passphrase",
+    "pinned full round trip",
+    "wrong credentials",
+    "stale snapshot pin",
+    "modified magic",
+    "modified ID",
+    "modified revision",
+    "modified salt",
+    "modified wrap nonce",
+    "modified payload nonce",
+    "modified wrapped secret",
+    "modified wrapper tag",
+    "modified ciphertext",
+    "modified payload tag",
+    "truncation to 0",
+    "truncation to 7",
+    "truncation to 67",
+    "truncation to 68",
+    "truncation to 115",
+    "truncation to 116",
+    "truncation to 132",
+    "truncation to 133",
+    "truncation to 2186",
+    "trailing data",
+    "cross-snapshot wrapper",
+    "cross-snapshot body",
+    "oversize before KDF",
+    "revision overflow",
+    "noncanonical attachment",
+    "attachment too large",
+    "malformed authenticated project",
+    "malformed authenticated payload",
+    "stale contract digest",
+    "row cap",
+    "mapping opt-in required",
+    "reject redact field",
+    "reject dropped field",
+    "Arrow Parquet identical ordered mappings",
+    "foreign keys deduplicated across tables",
+    "release token parity",
+    "UTF-8 exact values and distinct normalization",
+    "wrong namespace",
+    "reveal opt-in required",
+    "unknown token",
+    "wrong key for extension",
+    "duplicate entries",
+    "namespace outside policy",
+    "empty value",
+    "oversized value",
+    "new revision same identity",
+    "rotation retains mappings",
+    "old passphrase fails on rotated copy",
+    "historical backup still opens",
+    "old token key reused",
+    "token rotation consent",
+    "token rotation changes all IDs",
+    "old token retired",
+    "no overwrite",
+    "private creation mode",
+    "symlink input",
+    "symlink destination",
+    "public credentials",
+    "CLI keygen accepted",
+    "CLI create accepted",
+    "CLI index accepted",
+    "CLI rotate accepted",
+    "CLI verify rejected",
+    "CLI verify accepted",
+    "CLI reveal accepted",
+    "selective exact output",
+    "CLI extract accepted",
+    "restored file",
+    "CLI restore accepted",
+    "restored exact project",
+    "CLI rekey-tokens accepted",
+    "CLI retire accepted",
+    "CLI reveal rejected",
+    "no output on rejection"
+  ],
+  "roundtrips": 15,
+  "columns": [
+    "seal_ms",
+    "open_ms"
+  ],
+  "trials": [
+    {
+      "bytes": 1024,
+      "trials_ms": [
+        [
+          272.65,
+          234.82
+        ],
+        [
+          286.82,
+          206.61
+        ],
+        [
+          218.88,
+          225.25
+        ],
+        [
+          198.11,
+          211.78
+        ],
+        [
+          167.12,
+          171.89
+        ]
+      ],
+      "median_ms": [
+        218.88,
+        211.78
+      ]
+    },
+    {
+      "bytes": 1048576,
+      "trials_ms": [
+        [
+          213.03,
+          156.73
+        ],
+        [
+          153.37,
+          170.93
+        ],
+        [
+          151.66,
+          148.73
+        ],
+        [
+          189.78,
+          166.99
+        ],
+        [
+          237.18,
+          248.42
+        ]
+      ],
+      "median_ms": [
+        189.78,
+        166.99
+      ]
+    },
+    {
+      "bytes": 4194304,
+      "trials_ms": [
+        [
+          335.91,
+          273.34
+        ],
+        [
+          347.31,
+          322.7
+        ],
+        [
+          164.11,
+          142.82
+        ],
+        [
+          158.75,
+          164.53
+        ],
+        [
+          171.98,
+          180.27
+        ]
+      ],
+      "median_ms": [
+        171.98,
+        180.27
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Development/CI only; standalone runtime has no third-party JavaScript dependencies.
+playwright==1.62.0

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "risk_profiles": [
+    {"id":"customer_age","table":"customers","qi":["age"],"min_k":5}
+  ],
+  "workload": [
+    {"id":"customer_count","table":"customers","op":"count","group_by":[],"weight":1},
+    {"id":"age_average","table":"customers","op":"mean","measure":"customers.age","group_by":[],"weight":2},
+    {"id":"orders_total","table":"orders","op":"sum","measure":"orders.total_cents","group_by":[],"weight":1},
+    {"id":"age_order_distribution","table":"orders","relation":"order_customer","op":"sum","measure":"orders.total_cents","group_by":["customers.age"],"weight":2}
+  ],
+  "search":{"axes":[{"field":"customers.age","widths":[2,5,10,15,20,30]}],"max_utility_loss":"0.60"}
+}

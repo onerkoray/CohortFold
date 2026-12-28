@@ -1,0 +1,35 @@
+CohortFold · 1.0.0-rc.1
+Original code and documentation are covered by Apache License 2.0 unless
+otherwise indicated. The embedded engine attribution follows below.
+Rust and WASM notices are under third-party-notices.
+Inter and JetBrains Mono use SIL OFL 1.1. See fonts.
+29 December 2026. This edition changes packaging, documentation, navigation
+and the Studio assembly. It omits the optional empirical study and its data
+products. Runtime versions and wire formats have not changed.
+
+ZeroLeak (working title), v0.11.0-rc.1.
+Copyright 2026 ZeroLeak contributors.
+Original source and docs: Apache License, Version 2.0.
+Direct dependencies serde, serde_json, sha2, regex and unicode-normalization and their transitive
+dependencies retain their respective licenses; see Cargo.lock and
+docs/DEPENDENCIES.md. No third-party source records or models are bundled.
+
+Native reference adapter: Apache Arrow/PyArrow 25.0.1 (Apache-2.0), separately installed; Python and SQLite under their respective licenses. No third-party binary bundled.
+
+Phase 4 analysis package v0.4.0-preview.1; no new third-party dependencies. Existing Rust/release engine v0.3.0-preview.1.
+
+Phase 5 evidence package v0.5.0-preview.1 uses cryptography 50.0.0 (Apache-2.0 OR BSD-3-Clause), separately installed. Node standard libraries for alternate verifier. No dependency wheels/binaries included.
+
+Phase 6 portable runtime v0.6.0-preview.1 contains a compiled Rust WASM binary (including applicable Rust standard-library and Cargo dependency code). Original license documents for Rust and the conservative locked Cargo dependency closure are distributed under dist/third-party-notices/ or third-party-notices/ in the standalone package. Playwright is separately installed for development tests only; no browser or test dependency is bundled.
+
+Phase 7 Studio v0.7.0-preview.1 includes unmodified Inter and JetBrains Mono Latin variable WOFF2 fonts obtained from the user-specified OSS portfolio assets; both are SIL OFL 1.1. Original upstream license/copyright notices are under studio/fonts/ and fonts/ in the Studio distribution. Browser/OS runtime libraries are not redistributed. Core/release/analysis/evidence and portable WASM versions remain unchanged.
+
+Software review build, 28 December 2026. The optional empirical module and its reports are excluded. The original code, binary and font terms continue to apply.
+
+The 29 December 2026 presentation update changes accessibility, theme
+selection, navigation, project documentation and release checks.
+The site kit JavaScript and CSS are MIT licensed. Its profile catalogue,
+personal text, logos and artwork remain reserved to their owner.
+Keep the accompanying scope notice, MIT terms, OFL notices, and all
+third-party notices with redistributed material. For the site see
+KIT-SCOPE.txt and KIT-LICENSE.txt.

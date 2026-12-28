@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cohortfold.korayoner.dev/sitemap.xml

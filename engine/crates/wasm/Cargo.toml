@@ -1,0 +1,19 @@
+[package]
+name = "zeroleak-wasm"
+version = "0.6.0-preview.1"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+zeroleak-core = { path = "../core" }
+zeroleak-detect = { path = "../detect" }
+zeroleak-ingest = { path = "../ingest" }
+serde_json.workspace = true
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"

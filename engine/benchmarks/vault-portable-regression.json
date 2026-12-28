@@ -1,0 +1,73 @@
+{
+  "semantic_cases": 115,
+  "accepted": 67,
+  "rejected": 48,
+  "abi_checks": 11,
+  "module_checks": 2,
+  "protocol_rejections": 8,
+  "benchmark_trials": 15,
+  "wasm_bytes": 1617135,
+  "imports": 0,
+  "benchmarks": [
+    {
+      "rows": 1000,
+      "bytes": 43688,
+      "native_ms": 28.15,
+      "wasm_ms": 20.84,
+      "native_trials_ms": [
+        154.13,
+        20.51,
+        30.78,
+        28.15,
+        20.99
+      ],
+      "wasm_trials_ms": [
+        23.2,
+        36.2,
+        20.02,
+        20.84,
+        15.81
+      ]
+    },
+    {
+      "rows": 10000,
+      "bytes": 456698,
+      "native_ms": 52.2,
+      "wasm_ms": 44.73,
+      "native_trials_ms": [
+        44.61,
+        53.14,
+        38.3,
+        66.89,
+        52.2
+      ],
+      "wasm_trials_ms": [
+        58.06,
+        44.73,
+        49.67,
+        41.61,
+        43.01
+      ]
+    },
+    {
+      "rows": 100000,
+      "bytes": 4766798,
+      "native_ms": 318.62,
+      "wasm_ms": 458.72,
+      "native_trials_ms": [
+        288.3,
+        223.87,
+        318.62,
+        375.46,
+        522.01
+      ],
+      "wasm_trials_ms": [
+        418.19,
+        333.87,
+        458.72,
+        470.37,
+        1268.85
+      ]
+    }
+  ]
+}

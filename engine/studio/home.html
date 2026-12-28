@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Modified 2026-12-29 for CohortFold RC1. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer"><title>CohortFold — Local-first data release engineering</title>
+<meta name="description" content="CohortFold combines deterministic contract planning, privacy–utility analysis and independent cryptographic evidence in a local-first research workspace.">
+<style>{{STYLE}}</style>
+</head>
+<body class="home">
+<header class="topbar"><div class="brand"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171d"/><path d="M23 8H8v16h15" fill="none" stroke="#91a5ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 10v12l10-6z" fill="#7d93f0"/><circle cx="24" cy="16" r="3" fill="#e4a347"/></svg><span>CohortFold</span><span class="brand-sub">Local-first data release engineering</span></div><div class="top-actions"><span class="version">1.0.0-rc.1</span><a class="secondary" href="ZeroLeak-Studio.html">Open Studio</a></div></header>
+<main class="home-main">
+ <div class="hero">
+  <div class="hero-copy"><p class="eyebrow">Open-source research tools / CohortFold</p><h1>Make data release decisions reviewable.</h1><p class="hero-lead">Model relational contracts, inspect candidate disclosure risks, explore privacy–utility trade-offs, and verify cryptographic evidence — with a local-first workflow.</p><div class="actions"><a class="primary hero-cta" href="ZeroLeak-Studio.html">Launch offline Studio →</a><a class="secondary hero-cta" href="#capabilities">Explore capabilities</a></div><div class="hero-note"><span class="dot green"></span> Runs from a local file. No account, API or external runtime dependencies.</div></div>
+  <article class="panel home-preview"><div class="panel-head"><div><h2>Release workspace</h2><p class="muted small">Synthetic project preview</p></div><span class="tag green">Local</span></div><div class="preview-metrics"><div><small>Tables</small><strong>2</strong></div><div><small>Relations</small><strong>1</strong></div><div><small>Rules</small><strong>7</strong></div></div><div class="preview-graph"><div class="preview-node"><span>customers</span><small>PK · customer_id</small><small>4 fields</small></div><span class="preview-arrow" aria-label="Foreign key from orders to customers">←</span><div class="preview-node"><span>orders</span><small>FK · customer_id</small><small>3 fields</small></div></div><div class="preview-rows"><div><span>Contract planner</span><b>Rust WASM</b></div><div><span>Privacy–utility lab</span><b>Exact grid search</b></div><div><span>Evidence verification</span><b>Ed25519 / Merkle</b></div></div></article>
+ </div>
+ <section id="capabilities" class="home-section"><div class="section-heading"><h2>One workflow, explicit trust boundaries</h2><p class="muted">Each stage produces reviewable metadata or evidence.</p></div><div class="cap-grid">
+  <article class="panel"><span class="feature-icon" aria-hidden="true">◇</span><h3>Contract &amp; DAG</h3><p>Inspect and edit table schemas, compound keys, relationship mappings and policy actions. Compile the exact draft with the shared Rust engine.</p><span class="tag">Metadata only</span></article>
+  <article class="panel"><span class="feature-icon" aria-hidden="true">⊙</span><h3>Privacy–utility lab</h3><p>Explore a deterministic synthetic workload, compare candidate policies on an exact Pareto frontier and inspect imported native objective reports.</p><span class="tag">Synthetic simulation</span></article>
+  <article class="panel"><span class="feature-icon" aria-hidden="true">✓</span><h3>Evidence &amp; scanner</h3><p>Scan bounded local text formats and independently verify pinned Ed25519 signatures, private commitments and Merkle membership proofs.</p><span class="tag">Offline verification</span></article>
+ </div></section>
+ <section class="home-section boundaries"><article class="panel"><div class="panel-head"><h2>Browser workspace</h2><span class="tag green">Included</span></div><ul><li>Contract validation and deterministic planning</li><li>CSV / TSV / JSONL / text candidate scanning</li><li>Exact synthetic privacy–utility simulation</li><li>Release history and linkability simulation</li><li>Encrypted projects and opt-in token recovery</li><li>Independent signature and chunk proof verification</li></ul></article><article class="panel"><div class="panel-head"><h2>Native research engine</h2><span class="tag amber">Separate</span></div><ul><li>Arrow / Parquet multi-table transformations</li><li>Relational integrity verification and semantic replay</li><li>Extended privacy profiles and workload optimization</li><li>Evidence creation, signing and private artifact replay</li></ul></article></section>
+ <div class="notice">Synthetic preview. No anonymity guarantee, privacy certification, release approval or automated publication. Review private artifacts before sharing.</div>
+</main>
+<footer class="footer"><span>CohortFold · 1.0.0-rc.1</span><span>Apache-2.0 · Synthetic preview</span><span>Local distribution</span></footer>
+</body>
+</html>

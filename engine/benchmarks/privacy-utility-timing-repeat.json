@@ -1,0 +1,81 @@
+{
+  "protocol": "synthetic-privacy-utility-v1",
+  "note": "Prior timing trial on same final analysis code, same synthetic seeds; simultaneous other local tests; not hardware-controlled.",
+  "runs": [
+    {
+      "seed": 101,
+      "customers": 2000,
+      "orders": 4000,
+      "measurement": {
+        "seconds": 3.9309,
+        "cpu_seconds": 4.5782,
+        "peak_rss_kib": 102880
+      },
+      "feasible_count": 6,
+      "pareto_frontier": [
+        "candidate_006",
+        "candidate_008",
+        "candidate_009",
+        "candidate_012"
+      ]
+    },
+    {
+      "seed": 202,
+      "customers": 2000,
+      "orders": 4000,
+      "measurement": {
+        "seconds": 3.0278,
+        "cpu_seconds": 3.6927,
+        "peak_rss_kib": 103644
+      },
+      "feasible_count": 5,
+      "pareto_frontier": [
+        "candidate_006",
+        "candidate_009",
+        "candidate_011",
+        "candidate_012"
+      ]
+    },
+    {
+      "seed": 303,
+      "customers": 2000,
+      "orders": 4000,
+      "measurement": {
+        "seconds": 3.5711,
+        "cpu_seconds": 4.2282,
+        "peak_rss_kib": 102868
+      },
+      "feasible_count": 6,
+      "pareto_frontier": [
+        "candidate_006",
+        "candidate_008",
+        "candidate_009",
+        "candidate_012"
+      ]
+    },
+    {
+      "seed": 101,
+      "customers": 10000,
+      "orders": 20000,
+      "measurement": {
+        "seconds": 12.0763,
+        "cpu_seconds": 12.7061,
+        "peak_rss_kib": 131588
+      },
+      "feasible_count": 12,
+      "pareto_frontier": [
+        "candidate_001",
+        "candidate_002",
+        "candidate_003",
+        "candidate_004",
+        "candidate_005",
+        "candidate_006",
+        "candidate_007",
+        "candidate_008",
+        "candidate_009",
+        "candidate_011",
+        "candidate_012"
+      ]
+    }
+  ]
+}

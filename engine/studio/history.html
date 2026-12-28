@@ -1,0 +1,44 @@
+  <section id="panel-history" class="page" aria-labelledby="title-history" hidden>
+   <div class="page-heading"><div><div class="eyebrow">Workspace / Cross-release analysis</div><h1 id="title-history" tabindex="-1">Release history</h1><p class="muted">Compare visible links, conditional risk and workload loss across releases.</p></div>
+    <div class="actions"><button id="h-import" class="secondary">Inspect report</button><input id="h-file" type="file" accept=".json" hidden><button id="h-export" class="secondary" disabled>Export JSON</button></div></div>
+   <div class="notice compact" id="h-source" role="status">Synthetic cohort · No private files loaded</div>
+   <div class="metrics" id="h-metrics"></div>
+   <div class="lab-layout">
+    <article class="panel">
+     <div class="panel-head"><h2>Synthetic scenario</h2><button id="h-reset" class="quiet">Reset</button></div>
+     <form id="h-form">
+      <label>Age bucket widths · one per release<input id="h-widths" value="12, 9, 15, 8" required maxlength="70"></label>
+      <div class="form-grid">
+       <label>Rows per wave<input id="h-size" type="number" min="20" max="5000" value="120" required></label>
+       <label>Replacements<input id="h-shift" type="number" min="0" max="5000" value="4" required></label>
+       <label>Age drift factor<input id="h-drift" type="number" min="0" max="5" value="2" required></label>
+       <label>Minimum k<input id="h-k" type="number" min="1" max="100000" value="5" required></label>
+       <label>Seed<input id="h-seed" type="number" min="0" max="9999" value="17" required></label>
+       <label>Token scope<select id="h-reuse"><option value="no">Per release</option><option value="yes">Shared</option></select></label>
+      </div>
+      <button id="h-run" class="primary" type="submit">Run simulation</button>
+     </form>
+     <div class="actions"><button id="h-repeat" class="quiet">Repeat QI &amp; key</button><button id="h-disjoint" class="quiet">No overlap</button></div>
+     <p class="muted small">Use 2–12 widths from 2 to 60 years. Replacements shift the cohort by this many people each wave. Token equality is simulated.</p>
+    </article>
+    <article class="panel"><div class="panel-head"><h2>Risk over time</h2><span id="h-coverage" class="tag"></span></div>
+     <div class="h-legend"><span>Current wave</span><span>Linked history</span><span>Workload loss</span></div>
+     <div id="h-graph"></div>
+     <p class="muted small">Risk uses the same people in every wave and assumes linked observations. Workload loss uses each entire wave. Select a release to inspect the counts.</p>
+     <div id="h-select" class="actions"></div>
+    </article>
+   </div>
+   <div class="grid-two">
+    <article class="panel"><div class="panel-head"><h2 id="h-detail-title">Conditional risk</h2></div><div id="h-detail"></div></article>
+    <article class="panel"><div class="panel-head"><h2>Workload change</h2></div><div id="h-loss"></div>
+     <p class="muted small">Data effect holds the first policy fixed. Policy effect compares both policies on the current source. Signed changes are in percentage points.</p>
+    </article>
+   </div>
+   <article class="panel">
+    <div class="panel-head"><h2>Pairwise linkability</h2><label>Release pair<select id="h-pair"></select></label></div>
+    <div id="h-overlap" class="muted"></div><div id="h-links" class="table-scroll" role="region" aria-label="Links across releases" tabindex="0"></div>
+    <p id="h-caption" class="muted small"></p>
+   </article>
+   <article class="panel"><div class="panel-head"><h2>Release comparison</h2><button class="quiet" id="h-clear">Clear analysis</button></div><div id="h-table" class="table-scroll" role="region" aria-label="Release comparison table" tabindex="0"></div>
+    <p class="muted small">A dash marks an undefined value. Exact matching and known inclusion are modeling assumptions. Aggregate reports may be sensitive. No release approval.</p></article>
+  </section>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="320" viewBox="0 0 1080 320" role="img" aria-labelledby="title desc">
+<title id="title">Release history for 108 synthetic members</title>
+<desc id="desc">Combined counts below five are 0, 14, 29, 49. Single-release counts are 0, 4, 2, 6.</desc>
+<rect width="1080" height="320" rx="16" fill="#0b0d10"/>
+<g font-family="system-ui,sans-serif" fill="#e6e8eb">
+<text x="40" y="54" font-size="17" letter-spacing="2" fill="#a3b4ff">SYNTHETIC COHORT  /  108</text>
+<text x="40" y="112" font-size="32" font-weight="600">Groups smaller</text><text x="40" y="151" font-size="32" font-weight="600">than five</text>
+<text x="40" y="221" font-size="20" fill="#a3b4ff">49   Combined releases</text>
+<text x="40" y="258" font-size="20" fill="#eab365"> 6    Single release</text>
+<g stroke="#2c313b"><path d="M402 52H1020M402 152H1020M402 252H1020"/></g>
+<g fill="#adb5c1" font-size="16" text-anchor="middle"><text x="376" y="58">50</text><text x="376" y="158">25</text><text x="376" y="258">0</text><text x="425" y="289">Release 1</text><text x="607" y="289">Release 2</text><text x="789" y="289">Release 3</text><text x="971" y="289">Release 4</text></g>
+<path d="M425 252L607 196L789 136L971 56V252Z" fill="#7d93f0" opacity=".1"/>
+<path d="M425 252L607 196L789 136L971 56" stroke="#a3b4ff" stroke-width="4" fill="none"/>
+<path d="M425 252L607 236L789 244L971 228" stroke="#eab365" stroke-width="4" stroke-dasharray="9 7" fill="none"/>
+<g fill="#a3b4ff"><circle cx="425" cy="252" r="6"/><circle cx="607" cy="196" r="6"/><circle cx="789" cy="136" r="6"/><circle cx="971" cy="56" r="6"/><text x="988" y="62" font-size="20">49</text></g>
+<g fill="#eab365"><circle cx="425" cy="252" r="4"/><circle cx="607" cy="236" r="5"/><circle cx="789" cy="244" r="5"/><circle cx="971" cy="228" r="5"/><text x="988" y="234" font-size="20">6</text></g>
+</g></svg>

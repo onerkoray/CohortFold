@@ -1,0 +1,97 @@
+{
+  "profile_version": "2026-12-26.1",
+  "scope": "Candidate recognition only; not identity or account verification",
+  "international_identifiers": [
+    {
+      "kind": "us_ssn",
+      "region": "US",
+      "mode": "format",
+      "source": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0110201035"
+    },
+    {
+      "kind": "uk_nino",
+      "region": "GB",
+      "mode": "format",
+      "source": "https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim39110"
+    },
+    {
+      "kind": "br_cpf",
+      "region": "BR",
+      "mode": "checksum",
+      "source": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/31906_1049829/Protocolo_arrecadacao_GRU.pdf"
+    },
+    {
+      "kind": "br_cnpj",
+      "region": "BR",
+      "mode": "checksum_numeric_alphanumeric",
+      "source": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/documentos-tecnicos/cnpj/manual-dv-cnpj.pdf"
+    },
+    {
+      "kind": "za_id",
+      "region": "ZA",
+      "mode": "date_citizenship_digit_luhn",
+      "source": "https://www.education.gov.za/LinkClick.aspx?fileticket=ainySj4UwBc%3D&mid=10537&tabid=3137"
+    },
+    {
+      "kind": "in_pan",
+      "region": "IN",
+      "mode": "shape_only",
+      "source": "https://www.incometaxindia.gov.in/documents/d/guest/1-permanent-account-number-pan-pdf"
+    },
+    {
+      "kind": "cn_id",
+      "region": "CN",
+      "mode": "date_and_checksum_no_region_registry",
+      "source": "https://std.samr.gov.cn/gb/search/gbDetailedCNF?id=71F772D75D5FD3A7E05397BE0A0AB82A"
+    },
+    {
+      "kind": "tr_id",
+      "region": "TR",
+      "mode": "checksum",
+      "source": "https://orgm.meb.gov.tr/meb_iys_dosyalar/2023_03/28150047_BILSEM_BILISIM_TEKNOLOJILERI_VE_YAZILIM_ALANI.pdf"
+    },
+    {
+      "kind": "iban",
+      "region": "multiple",
+      "mode": "subset_bban_shape_mod97",
+      "source": "https://www.swift.com/swift-resource/9606/download?language=en",
+      "countries": [
+        "AT",
+        "BE",
+        "CH",
+        "DE",
+        "ES",
+        "FR",
+        "GB",
+        "IE",
+        "IT",
+        "NL",
+        "PL",
+        "PT",
+        "TR",
+        "SA",
+        "AE",
+        "BR"
+      ]
+    },
+    {
+      "kind": "payment_card",
+      "region": "global",
+      "mode": "length_luhn",
+      "source": "https://www.pcisecuritystandards.org/faqs/1137/"
+    }
+  ],
+  "normalization": {
+    "method": "NFKC; selected Nd ranges and zero-width/bidi controls considered",
+    "source": "https://www.unicode.org/reports/tr15/"
+  },
+  "unsupported": [
+    "Aadhaar",
+    "unrestricted international phone detection",
+    "names/address NER",
+    "IPv6",
+    "unlisted IBAN countries",
+    "full RFC email syntax",
+    "record assignment or issuer registry lookups"
+  ]
+}

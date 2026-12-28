@@ -1,0 +1,2 @@
+# Reference adapter tested with this Apache-2.0 release.
+pyarrow==25.0.1

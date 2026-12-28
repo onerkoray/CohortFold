@@ -1,0 +1,21 @@
+{
+  "version": "0.6.0-preview.1",
+  "target": "wasm32-unknown-unknown",
+  "rust": "1.85.1",
+  "abi": 1,
+  "linear_memory_max_bytes": 134217728,
+  "host_imports": 0,
+  "artifacts": {
+    "ZeroLeak-Offline.html": {
+      "bytes": 2902885,
+      "sha256": "98fa0f16de3be0215ca51e02042d9059a0377aaf9e98b28527a168a48c0e92df"
+    },
+    "zeroleak_wasm.wasm": {
+      "bytes": 1617135,
+      "sha256": "5697cc7377ec5d7e77c253a41d77c42218ad1e9fcac6b5287b98be4bf0832bb1"
+    }
+  },
+  "path_remapping": true,
+  "runtime_dependencies": "Current supporting browser only",
+  "build_profile": "release, locked, thin LTO, stripped, panic abort"
+}

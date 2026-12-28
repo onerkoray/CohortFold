@@ -1,0 +1,51 @@
+{
+  "protocol": "relational-release-v1",
+  "engine": "0.3.0-preview.1",
+  "platform": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "cpus": 9,
+    "pyarrow": "25.0.1"
+  },
+  "method": "one trial per scenario; separate transform (including independent replay, SQLite index and both file hashes) and explicit verify process; generation excluded; cache not flushed; no real records; fixed synthetic key for benchmark alone; concurrent local checks may affect timings; 1.1m committed release verified separately, standalone timed replay stopped before completion; see large-release-check.json.",
+  "scenarios": [
+    {
+      "input": "parquet",
+      "output": "arrow",
+      "customers": 10000,
+      "orders": 100000,
+      "input_bytes": 697604,
+      "output_bytes": 9746499,
+      "transform_and_verify": {
+        "seconds": 18.4045,
+        "cpu_seconds": 18.7818,
+        "peak_rss_kib": 115312
+      },
+      "standalone_verify": {
+        "seconds": 13.3449,
+        "cpu_seconds": 13.8566,
+        "peak_rss_kib": 113640
+      },
+      "rows_per_second": 5976.8
+    },
+    {
+      "input": "arrow",
+      "output": "parquet",
+      "customers": 10000,
+      "orders": 100000,
+      "input_bytes": 4052372,
+      "output_bytes": 4252823,
+      "transform_and_verify": {
+        "seconds": 10.9609,
+        "cpu_seconds": 11.6177,
+        "peak_rss_kib": 114736
+      },
+      "standalone_verify": {
+        "seconds": 11.9663,
+        "cpu_seconds": 12.6259,
+        "peak_rss_kib": 114292
+      },
+      "rows_per_second": 10035.7
+    }
+  ]
+}

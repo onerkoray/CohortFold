@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZeroLeak private history manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","contract","spec","stable_source_pk","waves"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "contract": {"$ref": "#/$defs/path"},
+    "spec": {"$ref": "#/$defs/path"},
+    "stable_source_pk": {"const": true},
+    "max_change_per_wave": {"type":"integer","minimum":0,"maximum":1000000},
+    "waves": {"type":"array","minItems":2,"maxItems":12,"items":{"$ref":"#/$defs/wave"}}
+  },
+  "$defs": {
+    "path": {"type":"string","minLength":1,"description":"Relative to manifest root. Runtime additionally checks containment and symlinks."},
+    "format": {"enum":["arrow","parquet"]},
+    "wave": {
+      "type":"object","additionalProperties":false,
+      "required":["date","source","destination","policy","key","input_format","output_format"],
+      "properties":{
+        "date":{"type":"string","format":"date","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "source":{"$ref":"#/$defs/path"},"destination":{"$ref":"#/$defs/path"},
+        "policy":{"$ref":"#/$defs/path"},"key":{"$ref":"#/$defs/path"},
+        "input_format":{"$ref":"#/$defs/format"},"output_format":{"$ref":"#/$defs/format"}
+      }
+    }
+  }
+}

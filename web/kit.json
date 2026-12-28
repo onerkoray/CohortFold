@@ -1,0 +1,11 @@
+{
+  "id": "cohortfold",
+  "title": "CohortFold | Privacy risk across data releases",
+  "description": "See how linking data releases changes group sizes. Explore relational policies, compare privacy and utility, and verify evidence locally in CohortFold Studio.",
+  "brand_href": "index.html",
+  "logo": "../brand/logo.svg",
+  "profilePage": true,
+  "note": "<a href=\"NOTICE\">Notices</a> · <a href=\"LICENSE\">License</a> · 1.0.0-rc.1",
+  "pages": ["guide.html", "trust.html"],
+  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+}

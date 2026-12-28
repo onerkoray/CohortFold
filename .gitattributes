@@ -1,0 +1,6 @@
+# Preserve inventory bytes across platforms, including third-party notices.
+* -text
+*.png binary
+*.ico binary
+*.wasm binary
+*.woff2 binary

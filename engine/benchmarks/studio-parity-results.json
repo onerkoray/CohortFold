@@ -1,0 +1,134 @@
+{
+  "native_version": "0.4.0-preview.1",
+  "studio_profile": "zeroleak-studio-simulation-v1",
+  "cohorts": 4,
+  "exact_candidate_pairs": 24,
+  "native_report_inspections": 4,
+  "generator_matches": 4,
+  "runs": [
+    {
+      "params": {
+        "scenario": "balanced",
+        "customers": 140,
+        "seed": 101,
+        "minK": 5,
+        "maxLossBp": 4500,
+        "widths": [
+          2,
+          5,
+          10,
+          15,
+          20,
+          30
+        ],
+        "weights": [
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "exact_candidate_pairs": 6,
+      "rows": 560,
+      "feasible": 2,
+      "frontier": [
+        "candidate_004",
+        "candidate_006"
+      ],
+      "native_seconds": 1.6498,
+      "studio_node_cli_seconds": 0.314
+    },
+    {
+      "params": {
+        "scenario": "clustered",
+        "customers": 210,
+        "seed": 77,
+        "minK": 8,
+        "maxLossBp": 3000,
+        "widths": [
+          3,
+          5,
+          7,
+          10,
+          20,
+          40
+        ],
+        "weights": [
+          1,
+          4,
+          2,
+          1
+        ]
+      },
+      "exact_candidate_pairs": 6,
+      "rows": 840,
+      "feasible": 3,
+      "frontier": [
+        "candidate_004",
+        "candidate_005",
+        "candidate_006"
+      ],
+      "native_seconds": 1.2097,
+      "studio_node_cli_seconds": 0.1489
+    },
+    {
+      "params": {
+        "scenario": "sparse",
+        "customers": 70,
+        "seed": 19,
+        "minK": 10,
+        "maxLossBp": 1500,
+        "widths": [
+          2,
+          4,
+          8,
+          12,
+          24,
+          60
+        ],
+        "weights": [
+          2,
+          1,
+          2,
+          4
+        ]
+      },
+      "exact_candidate_pairs": 6,
+      "rows": 280,
+      "feasible": 0,
+      "frontier": [],
+      "native_seconds": 1.0693,
+      "studio_node_cli_seconds": 0.1641
+    },
+    {
+      "params": {
+        "scenario": "balanced",
+        "customers": 70,
+        "seed": 2026,
+        "minK": 100,
+        "maxLossBp": 10000,
+        "widths": [
+          2,
+          5,
+          10,
+          15,
+          20,
+          30
+        ],
+        "weights": [
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "exact_candidate_pairs": 6,
+      "rows": 280,
+      "feasible": 0,
+      "frontier": [],
+      "native_seconds": 1.0894,
+      "studio_node_cli_seconds": 0.1438
+    }
+  ],
+  "method": "Actual native Arrow/Parquet optimizer on independently generated synthetic cohorts. Compare exact objective vectors, feasibility, constraint reasons, minimum k, approximate per-query loss, frontier and generator rows. Timing descriptive only: native transform/replay vs bounded synthetic Node simulation CLI."
+}

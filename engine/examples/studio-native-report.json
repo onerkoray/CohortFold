@@ -1,0 +1,583 @@
+{
+  "base_policy_digest": "sha256:9ec572e15909040d6bd3d5a22a09ccb846b5fde6a94f685df87688385e54df5b",
+  "candidates": [
+    {
+      "assessment": {
+        "constraint_violations": [
+          "customer_age:min_k"
+        ],
+        "risks": [
+          {
+            "id": "customer_age",
+            "source": {
+              "below_k_fraction": 1.0,
+              "classes": 70,
+              "distinct_l": null,
+              "largest_attribute_probability": null,
+              "max_match_risk": 0.5,
+              "max_t": null,
+              "mean_match_risk": 0.5,
+              "min_k": 2,
+              "rows": 140,
+              "sensitive_missing_fraction": null,
+              "status": "measured",
+              "unique_fraction": 0.0
+            },
+            "target": {
+              "below_k_fraction": 1.0,
+              "classes": 35,
+              "distinct_l": null,
+              "largest_attribute_probability": null,
+              "max_match_risk": 0.25,
+              "max_t": null,
+              "mean_match_risk": 0.25,
+              "min_k": 4,
+              "rows": 140,
+              "sensitive_missing_fraction": null,
+              "status": "measured",
+              "unique_fraction": 0.0
+            }
+          }
+        ],
+        "status": "constraints_failed",
+        "utility": {
+          "queries": [
+            {
+              "group_support_jaccard": 1.0,
+              "id": "customer_count",
+              "loss": 0.0,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 1.0,
+              "id": "age_average",
+              "loss": 0.004784688995215311,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 1.0,
+              "id": "orders_total",
+              "loss": 0.0,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 0.5,
+              "id": "age_order_distribution",
+              "loss": 0.502982791240823,
+              "source_groups": 70,
+              "status": "measured",
+              "target_groups": 35
+            }
+          ],
+          "status": "measured",
+          "weighted_loss": 0.16925582674534612
+        }
+      },
+      "id": "candidate_001",
+      "objective_exact": [
+        "1/4",
+        "1/4",
+        "11723134/69262809"
+      ],
+      "policy_digest": "sha256:5cc1215d7dabdb7c22725d550ed2bd817fe8c68253aa635851abfd24508b8fbb",
+      "rule_overrides": {
+        "customers.age": {
+          "kind": "bucket",
+          "width": 2
+        }
+      }
+    },
+    {
+      "assessment": {
+        "constraint_violations": [
+          "customer_age:min_k"
+        ],
+        "risks": [
+          {
+            "id": "customer_age",
+            "source": {
+              "below_k_fraction": 1.0,
+              "classes": 70,
+              "distinct_l": null,
+              "largest_attribute_probability": null,
+              "max_match_risk": 0.5,
+              "max_t": null,
+              "mean_match_risk": 0.5,
+              "min_k": 2,
+              "rows": 140,
+              "sensitive_missing_fraction": null,
+              "status": "measured",
+              "unique_fraction": 0.0
+            },
+            "target": {
+              "below_k_fraction": 0.02857142857142857,
+              "classes": 15,
+              "distinct_l": null,
+              "largest_attribute_probability": null,
+              "max_match_risk": 0.25,
+              "max_t": null,
+              "mean_match_risk": 0.10714285714285714,
+              "min_k": 4,
+              "rows": 140,
+              "sensitive_missing_fraction": null,
+              "status": "measured",
+              "unique_fraction": 0.0
+            }
+          }
+        ],
+        "status": "constraints_failed",
+        "utility": {
+          "queries": [
+            {
+              "group_support_jaccard": 1.0,
+              "id": "customer_count",
+              "loss": 0.0,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 1.0,
+              "id": "age_average",
+              "loss": 0.019417475728155338,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 1.0,
+              "id": "orders_total",
+              "loss": 0.0,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 0.19718309859154928,
+              "id": "age_order_distribution",
+              "loss": 0.8018104954420777,
+              "source_groups": 70,
+              "status": "measured",
+              "target_groups": 15
+            }
+          ],
+          "status": "measured",
+          "weighted_loss": 0.27374265705674433
+        }
+      },
+      "id": "candidate_002",
+      "objective_exact": [
+        "3/28",
+        "1/4",
+        "15573358/56890505"
+      ],
+      "policy_digest": "sha256:9ec572e15909040d6bd3d5a22a09ccb846b5fde6a94f685df87688385e54df5b",
+      "rule_overrides": {
+        "customers.age": {
+          "kind": "bucket",
+          "width": 5
+        }
+      }
+    },
+    {
+      "assessment": {
+        "constraint_violations": [
+          "customer_age:min_k"
+        ],
+        "risks": [
+          {
+            "id": "customer_age",
+            "source": {
+              "below_k_fraction": 1.0,
+              "classes": 70,
+              "distinct_l": null,
+              "largest_attribute_probability": null,
+              "max_match_risk": 0.5,
+              "max_t": null,
+              "mean_match_risk": 0.5,
+              "min_k": 2,
+              "rows": 140,
+              "sensitive_missing_fraction": null,
+              "status": "measured",
+              "unique_fraction": 0.0
+            },
+            "target": {
+              "below_k_fraction": 0.02857142857142857,
+              "classes": 8,
+              "distinct_l": null,
+              "largest_attribute_probability": null,
+              "max_match_risk": 0.25,
+              "max_t": null,
+              "mean_match_risk": 0.05714285714285714,
+              "min_k": 4,
+              "rows": 140,
+              "sensitive_missing_fraction": null,
+              "status": "measured",
+              "unique_fraction": 0.0
+            }
+          }
+        ],
+        "status": "constraints_failed",
+        "utility": {
+          "queries": [
+            {
+              "group_support_jaccard": 1.0,
+              "id": "customer_count",
+              "loss": 0.0,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 1.0,
+              "id": "age_average",
+              "loss": 0.04477611940298507,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 1.0,
+              "id": "orders_total",
+              "loss": 0.0,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 0.09859154929577464,
+              "id": "age_order_distribution",
+              "loss": 0.8993618003566676,
+              "source_groups": 70,
+              "status": "measured",
+              "target_groups": 8
+            }
+          ],
+          "status": "measured",
+          "weighted_loss": 0.31471263991988424
+        }
+      },
+      "id": "candidate_003",
+      "objective_exact": [
+        "2/35",
+        "1/4",
+        "11646396/37006445"
+      ],
+      "policy_digest": "sha256:9d3af201d4cc468dc0fe4026e6a0c08c9ac199dd89e7bb871b0359ed43b44b49",
+      "rule_overrides": {
+        "customers.age": {
+          "kind": "bucket",
+          "width": 10
+        }
+      }
+    },
+    {
+      "assessment": {
+        "constraint_violations": [],
+        "risks": [
+          {
+            "id": "customer_age",
+            "source": {
+              "below_k_fraction": 1.0,
+              "classes": 70,
+              "distinct_l": null,
+              "largest_attribute_probability": null,
+              "max_match_risk": 0.5,
+              "max_t": null,
+              "mean_match_risk": 0.5,
+              "min_k": 2,
+              "rows": 140,
+              "sensitive_missing_fraction": null,
+              "status": "measured",
+              "unique_fraction": 0.0
+            },
+            "target": {
+              "below_k_fraction": 0.0,
+              "classes": 5,
+              "distinct_l": null,
+              "largest_attribute_probability": null,
+              "max_match_risk": 0.041666666666666664,
+              "max_t": null,
+              "mean_match_risk": 0.03571428571428571,
+              "min_k": 24,
+              "rows": 140,
+              "sensitive_missing_fraction": null,
+              "status": "measured",
+              "unique_fraction": 0.0
+            }
+          }
+        ],
+        "status": "constraints_met_not_approval",
+        "utility": {
+          "queries": [
+            {
+              "group_support_jaccard": 1.0,
+              "id": "customer_count",
+              "loss": 0.0,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 1.0,
+              "id": "age_average",
+              "loss": 0.07221006564551423,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 1.0,
+              "id": "orders_total",
+              "loss": 0.0,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 0.056338028169014086,
+              "id": "age_order_distribution",
+              "loss": 0.9353797966813618,
+              "source_groups": 70,
+              "status": "measured",
+              "target_groups": 5
+            }
+          ],
+          "status": "measured",
+          "weighted_loss": 0.33586328744229205
+        }
+      },
+      "id": "candidate_004",
+      "objective_exact": [
+        "1/28",
+        "1/24",
+        "254332906/757251285"
+      ],
+      "policy_digest": "sha256:8a814e2b1230d2f56587e114ca4f9a927335447e4d8b7d3462e27eafea2a1f4b",
+      "rule_overrides": {
+        "customers.age": {
+          "kind": "bucket",
+          "width": 15
+        }
+      }
+    },
+    {
+      "assessment": {
+        "constraint_violations": [
+          "customer_age:min_k"
+        ],
+        "risks": [
+          {
+            "id": "customer_age",
+            "source": {
+              "below_k_fraction": 1.0,
+              "classes": 70,
+              "distinct_l": null,
+              "largest_attribute_probability": null,
+              "max_match_risk": 0.5,
+              "max_t": null,
+              "mean_match_risk": 0.5,
+              "min_k": 2,
+              "rows": 140,
+              "sensitive_missing_fraction": null,
+              "status": "measured",
+              "unique_fraction": 0.0
+            },
+            "target": {
+              "below_k_fraction": 0.02857142857142857,
+              "classes": 5,
+              "distinct_l": null,
+              "largest_attribute_probability": null,
+              "max_match_risk": 0.25,
+              "max_t": null,
+              "mean_match_risk": 0.03571428571428571,
+              "min_k": 4,
+              "rows": 140,
+              "sensitive_missing_fraction": null,
+              "status": "measured",
+              "unique_fraction": 0.0
+            }
+          }
+        ],
+        "status": "constraints_failed",
+        "utility": {
+          "queries": [
+            {
+              "group_support_jaccard": 1.0,
+              "id": "customer_count",
+              "loss": 0.0,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 1.0,
+              "id": "age_average",
+              "loss": 0.09456440804169769,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 1.0,
+              "id": "orders_total",
+              "loss": 0.0,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 0.056338028169014086,
+              "id": "age_order_distribution",
+              "loss": 0.9496646057193551,
+              "source_groups": 70,
+              "status": "measured",
+              "target_groups": 5
+            }
+          ],
+          "status": "measured",
+          "weighted_loss": 0.3480763379203509
+        }
+      },
+      "id": "candidate_005",
+      "objective_exact": [
+        "1/28",
+        "1/4",
+        "774594364/2225357715"
+      ],
+      "policy_digest": "sha256:30c068b329e8abf7e1c104b18c18e89a0d22a6bb90660f24fdcca2d362a5a4ce",
+      "rule_overrides": {
+        "customers.age": {
+          "kind": "bucket",
+          "width": 20
+        }
+      }
+    },
+    {
+      "assessment": {
+        "constraint_violations": [],
+        "risks": [
+          {
+            "id": "customer_age",
+            "source": {
+              "below_k_fraction": 1.0,
+              "classes": 70,
+              "distinct_l": null,
+              "largest_attribute_probability": null,
+              "max_match_risk": 0.5,
+              "max_t": null,
+              "mean_match_risk": 0.5,
+              "min_k": 2,
+              "rows": 140,
+              "sensitive_missing_fraction": null,
+              "status": "measured",
+              "unique_fraction": 0.0
+            },
+            "target": {
+              "below_k_fraction": 0.0,
+              "classes": 3,
+              "distinct_l": null,
+              "largest_attribute_probability": null,
+              "max_match_risk": 0.041666666666666664,
+              "max_t": null,
+              "mean_match_risk": 0.02142857142857143,
+              "min_k": 24,
+              "rows": 140,
+              "sensitive_missing_fraction": null,
+              "status": "measured",
+              "unique_fraction": 0.0
+            }
+          }
+        ],
+        "status": "constraints_met_not_approval",
+        "utility": {
+          "queries": [
+            {
+              "group_support_jaccard": 1.0,
+              "id": "customer_count",
+              "loss": 0.0,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 1.0,
+              "id": "age_average",
+              "loss": 0.1750599520383693,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 1.0,
+              "id": "orders_total",
+              "loss": 0.0,
+              "source_groups": 1,
+              "status": "measured",
+              "target_groups": 1
+            },
+            {
+              "group_support_jaccard": 0.028169014084507043,
+              "id": "age_order_distribution",
+              "loss": 0.9656621434455539,
+              "source_groups": 70,
+              "status": "measured",
+              "target_groups": 3
+            }
+          ],
+          "status": "measured",
+          "weighted_loss": 0.38024069849464104
+        }
+      },
+      "id": "candidate_006",
+      "objective_exact": [
+        "3/140",
+        "1/24",
+        "262735328/690971085"
+      ],
+      "policy_digest": "sha256:89cf22383b93e0bc8800e9ce95d18aa12ba8484717f2e0e4352d48f261764050",
+      "rule_overrides": {
+        "customers.age": {
+          "kind": "bucket",
+          "width": 30
+        }
+      }
+    }
+  ],
+  "contract_digest": "sha256:50847ed64637a42f02417f0de321164941df1e98055d95210a9f63f5db781cc3",
+  "engine_version": "0.4.0-preview.1",
+  "feasible_count": 2,
+  "limitations": [
+    "Private aggregate report; even counts and policy diagnostics may reveal information.",
+    "Declared quasi-identifiers, one row per modeled unit, exact matching, known inclusion and uniform guessing within classes.",
+    "Not an empirical population re-identification probability, differential privacy, or anonymization certificate.",
+    "Metrics omit unmodeled auxiliary data, repeated disclosure, membership inference and adversarial linkage.",
+    "Utility is only the declared weighted query workload; no universal utility score.",
+    "Optimization enumerates only the supplied bucket grid; candidates are simulated, not approved or published."
+  ],
+  "mode": "optimize",
+  "objective_order": [
+    "customer_age:mean_match_risk",
+    "customer_age:max_match_risk",
+    "weighted_utility_loss"
+  ],
+  "pareto_frontier": [
+    "candidate_004",
+    "candidate_006"
+  ],
+  "planner_version": "0.3.0-preview.1",
+  "private_input_sha256": {
+    "customers": "45f5020c23d8f344e74a2f3c8803420369519384c3e626284b71777a4ec5ece7",
+    "orders": "19810c1581d62d21afffa545610b80220cc6e4b9490e5ec47f6be2fd5ee4432a"
+  },
+  "private_spec_sha256": "753e697d3fc0f5e57bb5b997f5499d503a0ab4ef226005dcc7f3a04fac197b1b",
+  "schema_version": 1,
+  "search_status": "frontier_found",
+  "status": "analysis_completed_not_release_approval"
+}

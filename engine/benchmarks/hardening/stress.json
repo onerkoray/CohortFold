@@ -1,0 +1,83 @@
+{
+  "profile": "full",
+  "platform": [
+    "Linux",
+    "x86_64"
+  ],
+  "python": "3.12.16",
+  "pyarrow": "25.0.1",
+  "planner_sha256": "d7b0794aeca98f0a69020fa70b1ad8322dc8b6db5617f7a2400fc47d4b3659bf",
+  "runs": [
+    {
+      "kind": "flat",
+      "rows": 100003,
+      "table_rows": {
+        "units": 100003
+      },
+      "transform_with_replay_ns": 1294143848,
+      "second_verify_ns": 356230241,
+      "peak_rss_kib": 87600,
+      "input_bytes": 285957,
+      "output_bytes": 1603258,
+      "output_sha256": "f7e4c44ecd240293a5c759ec83130d208d794e5f95ebb795158a35ddb6fb7b67"
+    },
+    {
+      "kind": "flat",
+      "rows": 1000000,
+      "table_rows": {
+        "units": 1000000
+      },
+      "transform_with_replay_ns": 3975266400,
+      "second_verify_ns": 1489084057,
+      "peak_rss_kib": 85080,
+      "input_bytes": 2848873,
+      "output_bytes": 16026970,
+      "output_sha256": "72bf5273c493386f94b7602b11bc7d360157271b1f9107ead799e12be2337481"
+    },
+    {
+      "kind": "flat",
+      "rows": 10000000,
+      "table_rows": {
+        "units": 10000000
+      },
+      "transform_with_replay_ns": 49339325391,
+      "second_verify_ns": 10704829368,
+      "peak_rss_kib": 92272,
+      "input_bytes": 28477117,
+      "output_bytes": 160264138,
+      "output_sha256": "507225e53fe95f7a78c7667841e6592f8771ad306741f77c888fc956afca0a8e"
+    },
+    {
+      "rows": 10000001,
+      "kind": "flat",
+      "rejected": "parquet_metadata_limit",
+      "clean": true
+    },
+    {
+      "kind": "flat",
+      "rows": 1000000,
+      "table_rows": {
+        "units": 1000000
+      },
+      "transform_with_replay_ns": 1607143708,
+      "second_verify_ns": 1305039190,
+      "peak_rss_kib": 87164,
+      "input_bytes": 2848873,
+      "output_bytes": 16026970,
+      "output_sha256": "72bf5273c493386f94b7602b11bc7d360157271b1f9107ead799e12be2337481"
+    },
+    {
+      "kind": "relational",
+      "rows": 120000,
+      "table_rows": {
+        "customers": 20000,
+        "orders": 100000
+      },
+      "transform_with_replay_ns": 11287822187,
+      "second_verify_ns": 7241355891,
+      "peak_rss_kib": 106548,
+      "input_bytes": 546744,
+      "output_bytes": 10685724
+    }
+  ]
+}

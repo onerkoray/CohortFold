@@ -1,0 +1,62 @@
+{
+  "contract_digest": "sha256:50847ed64637a42f02417f0de321164941df1e98055d95210a9f63f5db781cc3",
+  "dataset_id": "synthetic_orders",
+  "engine_version": "0.3.0-preview.1",
+  "key_components": [
+    {
+      "action": {
+        "kind": "pseudonymize",
+        "namespace": "customer"
+      },
+      "fields": [
+        "customers.customer_id",
+        "orders.customer_id"
+      ]
+    },
+    {
+      "action": {
+        "kind": "keep"
+      },
+      "fields": [
+        "orders.order_id"
+      ]
+    }
+  ],
+  "limitations": [
+    "Metadata only; declared types, classifications and relations have not been checked against records.",
+    "No data transformed, privacy risk measured, or release approved.",
+    "Pseudonymization namespaces are conceptual; no token generation or key storage exists.",
+    "This private plan contains field names; review before sharing."
+  ],
+  "policy_digest": "sha256:9ec572e15909040d6bd3d5a22a09ccb846b5fde6a94f685df87688385e54df5b",
+  "policy_id": "external_review_v1",
+  "release_id": "synthetic_release_a",
+  "rules": {
+    "customers.age": {
+      "kind": "bucket",
+      "width": 5
+    },
+    "customers.customer_id": {
+      "kind": "pseudonymize",
+      "namespace": "customer"
+    },
+    "customers.email": {
+      "kind": "redact"
+    },
+    "customers.token": {
+      "kind": "drop"
+    },
+    "orders.customer_id": {
+      "kind": "pseudonymize",
+      "namespace": "customer"
+    },
+    "orders.order_id": {
+      "kind": "keep"
+    },
+    "orders.total_cents": {
+      "kind": "keep"
+    }
+  },
+  "schema_version": 1,
+  "status": "planned_not_executed"
+}

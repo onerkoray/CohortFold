@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "policy_id": "external_review_v1",
+  "release_id": "synthetic_release_a",
+  "rules": {
+    "customers.customer_id": {
+      "kind": "pseudonymize",
+      "namespace": "customer"
+    },
+    "customers.email": {
+      "kind": "redact"
+    },
+    "customers.age": {
+      "kind": "bucket",
+      "width": 5
+    },
+    "customers.token": {
+      "kind": "drop"
+    },
+    "orders.customer_id": {
+      "kind": "pseudonymize",
+      "namespace": "customer"
+    },
+    "orders.order_id": {
+      "kind": "keep"
+    },
+    "orders.total_cents": {
+      "kind": "keep"
+    }
+  },
+  "contract_digest": "sha256:50847ed64637a42f02417f0de321164941df1e98055d95210a9f63f5db781cc3"
+}

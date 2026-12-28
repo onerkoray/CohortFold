@@ -1,0 +1,16 @@
+{
+  "checks": 9,
+  "passed": [
+    "all token values recomputed",
+    "matching SHA-256",
+    "unkeyed envelope only",
+    "wrong token key",
+    "wrong passphrase",
+    "truncated file",
+    "changed body",
+    "authenticated semantic mismatch rejected with key",
+    "envelope-only verification boundary explicit"
+  ],
+  "synthetic_entries": 20000,
+  "bytes": 2171054
+}

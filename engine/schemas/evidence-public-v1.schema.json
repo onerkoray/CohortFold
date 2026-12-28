@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "properties": {
+    "body": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "zeroleak-evidence-v1"
+        },
+        "version": {
+          "const": "0.5.0-preview.1"
+        },
+        "purpose": {
+          "const": "integrity_evidence_not_release_approval"
+        },
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "signer_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "private_commitment": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "scope": {
+          "enum": [
+            "release_replayed",
+            "release_and_analysis_replayed"
+          ]
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "purpose",
+        "evidence_id",
+        "signer_id",
+        "private_commitment",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{128}$"
+    }
+  },
+  "required": [
+    "body",
+    "signature"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZeroLeak evidence-public v1"
+}

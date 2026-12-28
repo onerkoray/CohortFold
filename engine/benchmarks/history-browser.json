@@ -1,0 +1,36 @@
+{
+  "chromium": "151.0.7922.34",
+  "checks": 26,
+  "passed": [
+    "native synthetic exact match",
+    "final risk displayed",
+    "composition count",
+    "counterfactual split",
+    "interval candidates shown",
+    "all pairs",
+    "complete chart",
+    "selection recomputes summary",
+    "non-adjacent comparison",
+    "repeated labels",
+    "empty cohort stays unknown",
+    "edits invalidate export",
+    "custom history",
+    "out of range refused",
+    "native inspection boundary",
+    "inspection export marked",
+    "duplicate rejected",
+    "extra field rejected",
+    "oversize rejected",
+    "malformed rejected",
+    "mobile viewport",
+    "light theme",
+    "clear removes metrics",
+    "cancel drops stale results",
+    "offline",
+    "no page errors"
+  ],
+  "schemes": [
+    "blob",
+    "file"
+  ]
+}

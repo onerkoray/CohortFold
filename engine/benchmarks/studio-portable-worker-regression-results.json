@@ -1,0 +1,5 @@
+{
+  "worker_checks": 29,
+  "crypto_negative_cases": 20,
+  "environment": "Node worker_threads; no browser CSP claim"
+}

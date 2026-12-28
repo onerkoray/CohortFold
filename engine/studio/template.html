@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- Modified 2026-12-29 for CohortFold RC1. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer"><title>CohortFold Studio — local-first release engineering</title>
+<meta name="description" content="Offline contract planning, privacy–utility scenario analysis and evidence verification.">
+<style>{{STYLE}}</style>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header class="topbar">
+ <div class="brand"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171d"/><path d="M23 8H8v16h15" fill="none" stroke="#91a5ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 10v12l10-6z" fill="#7d93f0"/><circle cx="24" cy="16" r="3" fill="#e4a347"/></svg><span>CohortFold <b>Studio</b></span><span class="brand-sub">Release engineering</span></div>
+ <div class="top-actions"><span class="status-pill local"><span class="dot"></span>Local session</span><span class="version">1.0.0-rc.1</span><a class="quiet" href="index.html">Home</a><button id="theme" class="quiet" type="button" aria-label="Switch color theme">Light</button></div>
+</header>
+<div class="shell">
+ <aside class="sidebar">
+  <div class="sidebar-heading">Workspace</div>
+  <nav id="navigation" aria-label="Studio sections">
+   <button data-tab="overview" aria-current="page"><svg class="nav-symbol" aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h14v14H3zM3 8h14M9 8v9"/></svg>Overview</button>
+   <button data-tab="graph"><svg class="nav-symbol" aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h6v5H3zM11 12h6v5h-6zM6 8v6h5"/></svg>Contract &amp; DAG</button>
+   <button data-tab="pareto"><svg class="nav-symbol" aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v14h14M5 5l4 6 7 3M14 5h1"/></svg>Pareto Lab</button>
+   <button data-tab="history"><svg class="nav-symbol" aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h12l-3-3M16 14H4l3 3"/></svg>Release history</button>
+   <button data-tab="scan"><svg class="nav-symbol" aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h4M3 3v4M13 3h4v4M3 13v4h4M13 17h4v-4M3 10h14"/></svg>Record scanner</button>
+   <button data-tab="evidence"><svg class="nav-symbol" aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M10 2l7 3v5q0 5-7 8-7-3-7-8V5zM7 10l2 2 4-4"/></svg>Evidence</button>
+   <button data-tab="vault"><svg class="nav-symbol" aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 8h12v9H4zM7 8V5a3 3 0 0 1 6 0v3M10 12v2"/></svg>Local vault</button>
+   <button data-tab="artifacts"><svg class="nav-symbol" aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M10 2v11M6 9l4 4 4-4M3 13v4h14v-4"/></svg>Artifacts</button>
+  </nav>
+  <div class="side-context"><div class="side-label">Current contract</div><strong class="mono break" id="side-dataset">synthetic_orders</strong><span class="muted" id="side-status">Draft loaded</span><button id="reset-demo" class="quiet" type="button">Reset to synthetic demo</button></div>
+  <div class="sidebar-bottom"><span>Environment</span><span class="mono">Offline</span><span>Apache-2.0 · Synthetic preview</span></div>
+ </aside>
+ <main id="workspace" tabindex="-1">
+  <div id="global-status" class="notice compact" role="status" aria-live="polite"><span class="dot"></span><span>Local workspace ready. No files uploaded.</span></div>
+  <section id="panel-overview" class="page" aria-labelledby="title-overview">
+   <div class="page-heading"><div><div class="eyebrow">Workspace / Overview</div><h1 id="title-overview" tabindex="-1">Release workspace</h1><p class="muted">Inspect metadata, plan transformations, evaluate synthetic trade-offs and verify evidence.</p></div><button id="overview-compile" class="primary" type="button">Validate &amp; compile</button></div>
+   <div class="metrics">
+    <article class="metric"><div class="metric-label">Tables</div><div id="metric-tables" class="metric-number">2</div><small id="metric-fields">7 fields</small></article>
+    <article class="metric"><div class="metric-label">Relations</div><div id="metric-relations" class="metric-number">1</div><small id="metric-dag">DAG</small></article>
+    <article class="metric"><div class="metric-label">Policy coverage</div><div id="metric-coverage" class="metric-number">7/7</div><small>Explicit rules</small></article>
+    <article class="metric"><div class="metric-label">Planner gate</div><div id="metric-gate" class="metric-number gate">Draft</div><small id="metric-binding">Contract binding</small></article>
+   </div>
+   <div class="grid-overview">
+    <article class="panel"><div class="panel-head"><div><h2>Release workflow</h2><p class="muted small">Local review, not release approval</p></div></div>
+     <div class="workflow">
+      <button data-go="graph" class="workflow-step"><span class="step-mark">01</span><div><strong>Contract &amp; policy</strong><small id="flow-contract">Edit tables, keys and rules</small></div><span class="arrow">→</span></button>
+      <button data-go="pareto" class="workflow-step"><span class="step-mark">02</span><div><strong>Privacy–utility lab</strong><small id="flow-pareto">Inspect exact finite-grid simulation</small></div><span class="arrow">→</span></button>
+      <button data-go="evidence" class="workflow-step"><span class="step-mark">03</span><div><strong>Evidence inspection</strong><small id="flow-evidence">Verify a pinned signature or Merkle proof</small></div><span class="arrow">→</span></button>
+      <button data-go="artifacts" class="workflow-step"><span class="step-mark">04</span><div><strong>Private artifacts</strong><small>Export metadata and analysis configuration</small></div><span class="arrow">→</span></button>
+     </div>
+    </article>
+    <article class="panel"><div class="panel-head"><h2>Runtime boundary</h2><span class="tag green">Offline</span></div>
+     <dl class="facts"><div><dt>Planning &amp; scanning</dt><dd>Rust WASM</dd></div><div><dt>Simulation</dt><dd>Synthetic exact profile</dd></div><div><dt>Evidence</dt><dd>WebCrypto / Merkle</dd></div><div><dt>Arrow &amp; Parquet release</dt><dd class="amber">Native only</dd></div><div><dt>Full semantic replay</dt><dd class="amber">Native only</dd></div><div><dt>Saved preference</dt><dd>Theme only</dd></div></dl>
+     <div class="notice small">Audit inputs and outputs locally. A plan, scan, or valid signature does not approve a release.</div>
+    </article>
+   </div>
+   <article class="panel"><div class="panel-head"><h2>Current planner result</h2><button class="secondary" data-go="artifacts">View artifacts</button></div><div id="overview-plan" class="empty muted">Compile the draft using the Rust WASM planner.</div></article>
+  </section>
+  <section id="panel-graph" class="page" aria-labelledby="title-graph" hidden>
+   <div class="page-heading"><div><div class="eyebrow">Workspace / Contract</div><h1 id="title-graph" tabindex="-1">Contract &amp; dependency graph</h1><p class="muted">Edit the metadata graph and inspect the exact compiled policy.</p></div><div class="actions"><button id="undo" class="secondary" type="button">Undo</button><button id="redo" class="secondary" type="button">Redo</button><button id="bind" class="secondary" type="button">Review &amp; bind digest</button><button id="compile" class="primary" type="button">Compile plan</button></div></div>
+   <div class="notice" id="binding-note">The imported policy is bound to the exact contract. Changes require explicit review and rebinding.</div>
+   <div class="graph-layout">
+    <article class="panel canvas-panel"><div class="panel-head"><div><h2>Relational DAG</h2><p id="graph-label" class="small muted">Child FK → parent PK</p></div><div class="actions"><button id="zoom-out" class="secondary icon-btn" aria-label="Zoom out">−</button><span id="zoom-value" class="mono muted">100%</span><button id="zoom-in" class="secondary icon-btn" aria-label="Zoom in">+</button><button id="fit" class="secondary">Fit / reset</button></div></div>
+     <div class="graph-scroll" id="graph-scroll"><svg id="dag" viewBox="0 0 700 420" role="group" aria-label="Interactive relational dependency graph"></svg></div>
+     <div class="canvas-footer"><span><span class="graph-dot"></span>Table · click or keyboard-select</span><span>Drag to reposition · arrows for keyboard move</span></div>
+     <div id="relation-list" class="relation-list"></div>
+    </article>
+    <article class="panel inspector"><div class="panel-head"><h2>Table inspector</h2><select id="table-select" aria-label="Selected table"></select></div>
+     <div id="table-summary" class="small muted"></div>
+     <div id="columns-list" class="column-list" role="group" aria-label="Table columns"></div>
+     <div class="subsection"><h3 id="column-heading">Edit field</h3>
+      <form id="column-form"><label>Field name<input id="col-name" required pattern="[A-Za-z_][A-Za-z0-9_]{0,63}" maxlength="64"></label>
+       <div class="form-grid"><label>Data type<select id="col-type"></select></label><label>Sensitivity<select id="col-sensitivity"></select></label></div>
+       <div class="checkline"><label><input type="checkbox" id="col-null"> Nullable</label><label><input type="checkbox" id="col-pk"> Primary key</label></div>
+       <label>Policy action<select id="col-rule"></select></label>
+       <label id="namespace-wrap" hidden>Namespace<input id="col-namespace" maxlength="64"></label><label id="width-wrap" hidden>Bucket width<input id="col-width" type="number" min="2" step="1" max="9007199254740991"></label>
+       <div class="actions"><button type="submit" class="primary">Save field</button><button type="button" id="new-field" class="secondary">New field</button><button type="button" id="delete-field" class="danger">Delete field</button></div>
+      </form>
+     </div>
+     <button class="danger subtle" id="delete-table" type="button">Delete table and linked relations</button>
+    </article>
+   </div>
+   <div class="grid-two">
+    <article class="panel"><div class="panel-head"><h2>Add a table</h2></div><form id="table-form"><div class="form-grid"><label>Table identifier<input id="new-table" required pattern="[A-Za-z_][A-Za-z0-9_]{0,63}" maxlength="64" placeholder="products"></label><label>Initial primary key<input id="new-pk" value="id" required pattern="[A-Za-z_][A-Za-z0-9_]{0,63}" maxlength="64"></label></div><label>Key data type<select id="new-pk-type"></select></label><p class="small muted">New metadata starts unknown and requires an explicit policy rule.</p><button class="secondary" type="submit">Add table</button></form></article>
+    <article class="panel"><div class="panel-head"><h2>Foreign key relation</h2><button id="new-relation" class="quiet">New relation</button></div><form id="relation-form"><label>Relation identifier<input id="relation-id" required pattern="[A-Za-z_][A-Za-z0-9_]{0,63}" maxlength="64" placeholder="order_product"></label><div class="form-grid"><label>Child table<select id="rel-from"></select></label><label>Parent table<select id="rel-to"></select></label></div><div id="rel-mapping"></div><p class="small muted">Parent key order defines the mapping. New cycles are rejected by this DAG editor.</p><button class="secondary" type="submit">Save relation</button></form></article>
+   </div>
+   <article class="panel"><div class="panel-head"><h2>Rust planner diagnostics</h2><span class="tag" id="plan-tag">Draft</span></div><div id="plan-diagnostics" class="muted">No compiled result for this revision.</div><details><summary>Private JSON result</summary><pre id="plan-json"></pre></details></article>
+  </section>
+  <section id="panel-pareto" class="page" aria-labelledby="title-pareto" hidden>
+   <div class="page-heading"><div><div class="eyebrow">Workspace / Analysis</div><h1 id="title-pareto" tabindex="-1">Privacy–utility lab</h1><p class="muted">Exact finite-grid simulation on deterministic synthetic cohorts; no release is executed.</p></div><div class="actions"><button id="restore-simulation" class="secondary">Run default scenario</button><button id="import-native-button" class="secondary">Inspect native report</button><input type="file" id="native-file" accept=".json,application/json" hidden></div></div>
+   <div class="lab-layout">
+    <article class="panel lab-controls"><div class="panel-head"><h2>Scenario</h2></div>
+     <form id="sim-form">
+      <label>Cohort distribution<select id="sim-scenario"><option value="balanced">Balanced retail cohort</option><option value="clustered">Clustered customer ages</option><option value="sparse">Sparse customer ages</option></select></label>
+      <div class="form-grid"><label>Customers<input id="sim-customers" type="number" min="20" max="1200" value="140" required></label><label>Seed<input id="sim-seed" type="number" min="0" max="9999" value="101" required></label></div>
+      <label>Bucket width grid (years)<input id="sim-widths" value="2, 5, 10, 15, 20, 30" required maxlength="70"></label>
+      <div class="form-grid"><label>Minimum k<input id="sim-k" type="number" min="1" max="100" value="5" required></label><label>Max utility loss (%)<input id="sim-loss" type="number" min="0" max="100" step=".01" value="45" required></label></div>
+      <h3>Workload weights</h3>
+      <div class="weights"><label>Customer count<input id="weight-0" type="number" min="1" max="10" value="1" required></label><label>Mean age<input id="weight-1" type="number" min="1" max="10" value="2" required></label><label>Order total<input id="weight-2" type="number" min="1" max="10" value="1" required></label><label>Age-group order sum<input id="weight-3" type="number" min="1" max="10" value="2" required></label></div>
+      <button id="simulate" class="primary wide" type="submit">Run exact simulation</button>
+     </form>
+     <p class="small muted">1 age QI · 4 weighted queries · up to 16 candidates. Imported reports may contain additional objectives.</p>
+    </article>
+    <article class="panel chart-panel">
+     <div class="panel-head"><div><h2>Pareto projection</h2><p id="sim-source" class="muted small">Synthetic simulation</p></div><span id="sim-tag" class="tag">Not run</span></div>
+     <div class="sim-summary"><div><small>Candidates</small><strong id="sim-count">—</strong></div><div><small>Feasible</small><strong id="sim-feasible">—</strong></div><div><small>Nondominated</small><strong id="sim-frontier">—</strong></div><div><small>Rows</small><strong id="sim-rows">—</strong></div></div>
+     <div id="chart-container"><svg id="pareto-chart" viewBox="0 0 660 340" role="group" aria-label="Scatter plot of utility loss and mean match risk"></svg></div>
+     <div class="legend"><span><i class="legend-front"></i>Pareto</span><span><i class="legend-ok"></i>Feasible dominated</span><span><i class="legend-bad"></i>Infeasible</span></div>
+     <p class="small muted">2D projection only. Dominance compares every exact objective, including maximum match risk. Select a point to inspect it.</p>
+    </article>
+   </div>
+   <article class="panel"><div class="panel-head"><h2>Candidate inventory</h2><div class="actions"><label class="inline-label"><input type="checkbox" id="only-feasible"> Feasible only</label><button id="sort-candidate" class="secondary">Sort by utility loss</button></div></div>
+    <div class="table-scroll"><table><thead><tr><th>Candidate</th><th>Bucket / rule overrides</th><th>Min k</th><th>Mean risk</th><th>Max risk</th><th>Utility loss</th><th>State</th></tr></thead><tbody id="candidate-table"></tbody></table></div>
+   </article>
+   <div class="grid-two">
+    <article class="panel"><div class="panel-head"><h2>Selected candidate</h2><span class="tag" id="selected-tag">—</span></div><div id="candidate-detail" class="muted">Select a point or table row.</div><button id="apply-candidate" class="primary" disabled>Apply bucket width to draft</button><p id="apply-note" class="small muted">Only the unchanged synthetic contract and compatible policy qualify. Application invalidates the compiled plan.</p></article>
+    <article class="panel"><div class="panel-head"><h2>Compare two candidates</h2></div><div class="form-grid"><label>Scenario A<select id="compare-a"></select></label><label>Scenario B<select id="compare-b"></select></label></div><div id="comparison" class="muted">Run a simulation first.</div></article>
+   </div>
+   <p class="notice small">Metrics model declared known inclusion and exact-match classes. They are not population re-identification probabilities, differential privacy, or release authorization. Imported native reports are checked for objective/frontier consistency only, not semantic replay.</p>
+  </section>
+  {{HISTORY}}
+  <section id="panel-scan" class="page" aria-labelledby="title-scan" hidden>
+   <div class="page-heading"><div><div class="eyebrow">Workspace / Scan</div><h1 id="title-scan" tabindex="-1">Record scanner</h1><p class="muted">Candidate counts from the same bounded Rust detector used by native CohortFold.</p></div></div>
+   <div class="grid-two"><article class="panel"><div class="panel-head"><h2>Local input</h2></div><form id="scan-form"><label>Format<select id="scan-format"><option value="csv">CSV</option><option value="tsv">TSV</option><option value="semicolon">Semicolon CSV</option><option value="jsonl">JSON Lines</option><option value="text">UTF-8 text</option></select></label><label>Data file (8 MiB max)<input id="scan-file" type="file" required></label><button class="primary" type="submit">Run local scan</button><button class="secondary" id="scan-demo" type="button">Scan synthetic sample</button></form><p class="small muted">250,000 rows maximum. No raw values, paths or locations are returned. Counts may be sensitive.</p></article><article class="panel"><div class="panel-head"><h2>Scan result</h2><span id="scan-tag" class="tag">Not run</span></div><div id="scan-result" class="empty muted">Select a local file or the synthetic sample.</div><details><summary>Private aggregate JSON</summary><pre id="scan-json"></pre></details></article></div>
+  </section>
+  <section id="panel-evidence" class="page" aria-labelledby="title-evidence" hidden>
+   <div class="page-heading"><div><div class="eyebrow">Workspace / Evidence</div><h1 id="title-evidence" tabindex="-1">Cryptographic evidence</h1><p class="muted">Independently inspect the Phase 5 protocol using browser WebCrypto.</p></div></div>
+   <div class="grid-two"><article class="panel"><div class="panel-head"><h2>Verification input</h2></div><form id="evidence-form"><label>Operation<select id="evidence-op"><option value="public">Public signature</option><option value="opening">Private commitment opening</option><option value="chunk">Merkle chunk membership</option></select></label><div id="evidence-files"></div><label>Expected evidence ID (optional)<input id="evidence-id" maxlength="64" spellcheck="false" autocomplete="off"></label><label>Required scope<select id="evidence-scope"><option value="">Any signed scope</option><option value="release_replayed">Release replayed</option><option value="release_and_analysis_replayed">Release and analysis replayed</option></select></label><div class="actions"><button class="primary" type="submit">Verify locally</button><button id="evidence-demo" class="secondary" type="button">Test public vector</button></div></form><p class="small muted">Use an independently trusted raw 32-byte public key. The synthetic vector is only a test.</p></article><article class="panel"><div class="panel-head"><h2>Verification result</h2><span id="evidence-tag" class="tag">Not run</span></div><div id="evidence-result" class="empty muted">No evidence has been verified.</div><details><summary>Verification JSON</summary><pre id="evidence-json"></pre></details></article></div>
+  </section>
+  <section id="panel-vault" class="page" aria-labelledby="title-vault" hidden>
+   <div class="page-heading"><div><div class="eyebrow">Workspace / Local vault</div><h1 id="title-vault" tabindex="-1">Encrypted vault</h1><p class="muted">One operation per unlock. Store each new snapshot in a private location.</p></div><button id="v-lock" class="secondary" type="button">Lock &amp; reset workspace</button></div>
+   <div class="grid-two">
+    <article class="panel">
+     <form id="v-form" autocomplete="off">
+      <label>Operation<select id="v-mode">
+       <option value="create">Encrypt current project</option><option value="verify">Verify snapshot</option><option value="restore">Restore project</option><option value="rotate">Rotate passphrase &amp; data key</option><option value="add">Add reversible pseudonym</option><option value="reveal">Reveal one original</option><option value="extract">Extract attachment</option><option value="retire">Remove all mappings from new copy</option>
+      </select></label>
+      <p class="small muted" id="v-help"></p>
+      <label data-modes="create">Optional private attachment · up to 4 MiB<input id="v-att" type="file"></label>
+      <label data-modes="existing">Encrypted snapshot · up to 8 MiB<input type="file" id="v-file" accept=".zlv"></label>
+      <label data-modes="existing">Trusted SHA-256 · optional<input id="v-pin" maxlength="64" spellcheck="false" placeholder="Pin a known snapshot"></label>
+      <label data-modes="add reveal">Policy namespace<input id="v-ns" spellcheck="false" placeholder="customer"></label>
+      <label data-modes="add">Native release token key · 32 bytes<input type="file" id="v-key"></label>
+      <label data-modes="add">Original value<input id="v-value" type="password" autocomplete="off"></label>
+      <label data-modes="reveal">Pseudonym<input id="v-token" maxlength="68" spellcheck="false" placeholder="zl1_…"></label>
+      <label>Passphrase · 16+ characters<input type="password" id="v-pass" autocomplete="off" required></label>
+      <label data-modes="rotate">New passphrase<input type="password" id="v-next" autocomplete="new-password"></label>
+      <label data-modes="create rotate">Confirm new passphrase<input type="password" id="v-confirm" autocomplete="new-password"></label>
+      <label data-modes="add reveal extract retire restore" class="v-consent"><input type="checkbox" id="v-allow"><span id="v-consent-text"></span></label>
+      <button id="v-submit" type="submit" class="primary">Encrypt &amp; download</button>
+     </form>
+    </article>
+    <div class="v-side">
+     <article class="panel"><div class="panel-head"><h2>Operation receipt</h2><span class="tag" id="v-state">Locked</span></div>
+      <p id="v-result" class="muted small" role="status">No snapshot processed in this session.</p>
+      <div class="mono break" id="v-digest"></div><div class="mono break" id="v-output" dir="auto"></div>
+      <button id="v-clear" class="quiet" type="button">Clear receipt and inputs</button>
+     </article>
+     <article class="panel"><div class="panel-head"><h2>Key custody</h2></div>
+      <p class="small">Use a unique, randomly generated passphrase. Keep the release token key separate from the snapshot. Lost passphrases cannot be reset.</p>
+      <p class="small muted">Rotation creates a new copy. Earlier files still open with their previous credentials. Keep your latest digest separately to detect a stale copy.</p>
+      <p class="small muted">Restoring replaces the current draft. Lock &amp; reset discards unsaved workspace changes. A revealed original clears after 30 seconds.</p>
+      <span class="tag">AES-256-GCM</span> <span class="tag">PBKDF2 · SHA-256</span>
+     </article>
+    </div>
+   </div>
+  </section>
+  <section id="panel-artifacts" class="page" aria-labelledby="title-artifacts" hidden>
+   <div class="page-heading"><div><div class="eyebrow">Workspace / Artifacts</div><h1 id="title-artifacts" tabindex="-1">Private artifacts</h1><p class="muted">Explicit local import and export. Nothing is uploaded or automatically stored.</p></div></div>
+   <div class="grid-two"><article class="panel"><div class="panel-head"><h2>Import validated contract + policy</h2></div><form id="import-form"><label>Contract JSON<input id="import-contract" type="file" accept=".json,application/json" required></label><label>Policy JSON<input id="import-policy" type="file" accept=".json,application/json" required></label><button class="primary" type="submit">Validate and import pair</button></form><p class="small muted">Rust parses both raw documents and checks digest, rule coverage and relationships before replacing the draft. Studio editing limits: 24 tables, 48 fields per table, 64 relations. Cyclic imports are shown as a graph, not a DAG.</p></article><article class="panel"><div class="panel-head"><h2>Export local artifacts</h2></div><div class="exports">
+    <button id="export-contract" class="export-row"><div><strong>Contract JSON</strong><small>Current draft metadata</small></div><span>↓</span></button>
+    <button id="export-policy" class="export-row"><div><strong>Policy JSON</strong><small id="policy-export-hint">Current policy binding</small></div><span>↓</span></button>
+    <button id="export-plan" class="export-row" disabled><div><strong>Compiled plan</strong><small>Enabled for this validated revision</small></div><span>↓</span></button>
+    <button id="export-sim" class="export-row" disabled><div><strong>Simulation / inspection report</strong><small>Aggregate results; release candidate</small></div><span>↓</span></button>
+    <button id="export-spec" class="export-row" disabled><div><strong>Native analysis spec</strong><small>Matching synthetic profile settings</small></div><span>↓</span></button>
+   </div></article></div>
+   <article class="panel"><div class="panel-head"><h2>Native execution boundary</h2></div><p class="muted">For actual private Arrow/Parquet records, use CohortFold’s native Phase 3–5 tools in the source package. Review draft metadata and binding, compile, transform, independently verify and analyze. Studio does not issue a release certificate, handle a signing key, or create an actual anonymized dataset.</p></article>
+  </section>
+ </main>
+</div>
+<div class="jobbar" id="jobbar" hidden role="status"><span id="job-text">Working locally…</span><button id="cancel-job" class="secondary">Cancel</button></div>
+<footer class="footer"><span>CohortFold Studio · 1.0.0-rc.1</span><span>Apache-2.0 · Local-first release candidate</span><span>No analytics · No record storage · No uploads</span></footer>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

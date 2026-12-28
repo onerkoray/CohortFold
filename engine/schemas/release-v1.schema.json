@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZeroLeak private release manifest v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "engine_version": {
+      "const": "0.3.0-preview.1"
+    },
+    "status": {
+      "const": "transformed_and_verified_not_release_approval"
+    },
+    "contract_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "policy_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "input_format": {
+      "enum": [
+        "parquet",
+        "arrow"
+      ]
+    },
+    "output_format": {
+      "enum": [
+        "parquet",
+        "arrow"
+      ]
+    },
+    "rows": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "private_input_sha256": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "private_output_sha256": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "engine_version",
+    "status",
+    "contract_digest",
+    "policy_digest",
+    "input_format",
+    "output_format",
+    "rows",
+    "private_input_sha256",
+    "private_output_sha256",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

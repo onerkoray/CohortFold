@@ -1,0 +1,24 @@
+name: Reproducible defect
+description: Report a functional or accessibility issue with a synthetic example.
+body:
+  - type: markdown
+    attributes:
+      value: "For security concerns use SECURITY.md. Omit personal paths, identifiers, secrets and real records."
+  - type: input
+    id: version
+    attributes:
+      label: Candidate version and component
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps using bundled synthetic data
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true

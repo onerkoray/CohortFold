@@ -1,0 +1,30 @@
+{
+  "version": "0.11.0-rc.1",
+  "studio_profile": "zeroleak-studio-simulation-v1",
+  "portable_engine": "0.6.0-preview.1",
+  "wasm": {
+    "bytes": 1617135,
+    "sha256": "5697cc7377ec5d7e77c253a41d77c42218ad1e9fcac6b5287b98be4bf0832bb1"
+  },
+  "artifacts": {
+    "ZeroLeak-Studio.html": {
+      "bytes": 3169465,
+      "sha256": "3a86ded09441f1763939bd1267fd7ee7848535dccf40d76955e5959c4027ade9"
+    },
+    "index.html": {
+      "bytes": 146798,
+      "sha256": "fb51ed462fe7536870748715c46237fa08e9fb61961a7567e3b3b1cea55689f4"
+    }
+  },
+  "fonts": {
+    "inter.woff2": {
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    "jetbrains.woff2": {
+      "bytes": 40404,
+      "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+    }
+  },
+  "runtime_dependencies": "Supporting browser only; network disabled by CSP"
+}

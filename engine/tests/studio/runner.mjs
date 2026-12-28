@@ -1,0 +1,11 @@
+import fs from "node:fs";
+import vm from "node:vm";
+vm.runInThisContext(fs.readFileSync("studio/simulation.js","utf8")+"\nglobalThis.studioTest={simulate,inspectNative,strictJSON,syntheticRows,frac,fcmp,front,parseFraction}");
+const data=fs.readFileSync(0,"utf8");
+const op=process.argv[2];
+let result;
+if(op==="simulate")result=studioTest.simulate(JSON.parse(data));
+else if(op==="inspect")result=studioTest.inspectNative(studioTest.strictJSON(data));
+else if(op==="rows")result=studioTest.syntheticRows(JSON.parse(data));
+else throw Error("unsupported test command");
+console.log(JSON.stringify(result));

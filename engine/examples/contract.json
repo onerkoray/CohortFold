@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "dataset_id": "synthetic_orders",
+  "tables": {
+    "customers": {
+      "columns": {
+        "customer_id": {"data_type": "text", "nullable": false, "sensitivity": "direct_identifier"},
+        "email": {"data_type": "text", "nullable": true, "sensitivity": "direct_identifier"},
+        "age": {"data_type": "integer", "nullable": true, "sensitivity": "quasi_identifier"},
+        "token": {"data_type": "text", "nullable": true, "sensitivity": "secret"}
+      },
+      "primary_key": ["customer_id"]
+    },
+    "orders": {
+      "columns": {
+        "order_id": {"data_type": "integer", "nullable": false, "sensitivity": "public"},
+        "customer_id": {"data_type": "text", "nullable": false, "sensitivity": "direct_identifier"},
+        "total_cents": {"data_type": "integer", "nullable": false, "sensitivity": "public"}
+      },
+      "primary_key": ["order_id"]
+    }
+  },
+  "relations": {
+    "order_customer": {"from_table": "orders", "from_columns": ["customer_id"], "to_table": "customers", "to_columns": ["customer_id"]}
+  }
+}

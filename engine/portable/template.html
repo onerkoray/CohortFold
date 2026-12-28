@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroLeak — Offline verification</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header><h1>ZeroLeak</h1><p class="sub">Offline workspace · Portable v1 · 0.6.0-preview.1</p></header>
+<p class="note">Files stay in this browser session. No remote service, analytics or automatic storage. Results are private metadata and integrity checks, not anonymity or release approval.</p>
+<main class="workspace">
+<section class="panel">
+<h2>Local operation</h2>
+<form id="job">
+<label>Operation
+<select id="operation">
+<option value="validate">Validate contract</option><option value="plan">Compile release plan</option>
+<optgroup label="Candidate scan"><option value="csv">CSV</option><option value="tsv">TSV</option><option value="semicolon">Semicolon CSV</option><option value="jsonl">JSON Lines</option><option value="text">Text</option></optgroup>
+<optgroup label="Evidence verification"><option value="public">Public signature</option><option value="opening">Private commitment opening</option><option value="chunk">Chunk membership proof</option></optgroup>
+</select></label>
+<div id="fields"></div>
+<div id="expectations" hidden>
+<label>Expected evidence ID (optional)<input id="expected" type="text" maxlength="64" autocomplete="off" spellcheck="false"></label>
+<label>Required scope (optional)<select id="scope"><option value="">Any signed scope</option><option value="release_replayed">Release replayed</option><option value="release_and_analysis_replayed">Release and analysis replayed</option></select></label>
+<small>Use a public key obtained through an independent trusted channel.</small>
+</div>
+<div class="actions"><button class="primary" id="run" type="submit">Run locally</button><button id="cancel" type="button" disabled>Cancel</button><button id="clear" type="button">Clear</button><button id="demo" type="button">Synthetic demo</button></div>
+</form>
+</section>
+<section class="panel">
+<h2>Result</h2><p id="status" role="status" aria-live="polite">Loading local workspace…</p><pre id="result" aria-label="Private result"></pre>
+<p class="sub">Input bounds: 8 MiB per Rust input, 250,000 scan records, 30-second job deadline. The browser does not execute Arrow/Parquet transformations, privacy analysis or full native evidence replay.</p>
+</section>
+</main>
+<p class="foot">One dedicated worker per job · Rust WASM or WebCrypto · no external dependencies at runtime. Browser/OS security and local package integrity remain your responsibility.</p>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

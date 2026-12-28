@@ -1,0 +1,137 @@
+{
+  "type": "object",
+  "properties": {
+    "protocol": {
+      "const": "zeroleak-evidence-v1"
+    },
+    "version": {
+      "const": "0.5.0-preview.1"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "opening_nonce": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "scope": {
+      "enum": [
+        "release_replayed",
+        "release_and_analysis_replayed"
+      ]
+    },
+    "planner_version": {
+      "const": "0.3.0-preview.1"
+    },
+    "analysis_version": {
+      "enum": [
+        null,
+        "0.4.0-preview.1"
+      ]
+    },
+    "input_format": {
+      "enum": [
+        "arrow",
+        "parquet"
+      ]
+    },
+    "output_format": {
+      "enum": [
+        "arrow",
+        "parquet"
+      ]
+    },
+    "chunk_bytes": {
+      "const": 1048576
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "role": {
+            "enum": [
+              "contract",
+              "policy",
+              "planner",
+              "spec",
+              "source",
+              "output",
+              "release_report",
+              "analysis_report",
+              "release_manifest",
+              "runtime_manifest"
+            ]
+          },
+          "table": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+              }
+            ]
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8589934592
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "chunk_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8192
+          },
+          "merkle_root": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "table",
+          "bytes",
+          "sha256",
+          "chunk_count",
+          "merkle_root"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 8,
+      "maxItems": 270
+    },
+    "artifact_root": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "protocol",
+    "version",
+    "evidence_id",
+    "opening_nonce",
+    "scope",
+    "planner_version",
+    "analysis_version",
+    "input_format",
+    "output_format",
+    "chunk_bytes",
+    "artifacts",
+    "artifact_root"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZeroLeak evidence-private v1"
+}

@@ -1,0 +1,38 @@
+{
+  "candidates": {
+    "email": {
+      "checksum": 0,
+      "context": 0,
+      "format": 0,
+      "pattern": 2
+    },
+    "spreadsheet_formula": {
+      "checksum": 0,
+      "context": 0,
+      "format": 0,
+      "pattern": 1
+    }
+  },
+  "detector_profile": "2026-12-26.1",
+  "fields_scanned": 11,
+  "format": "jsonl",
+  "input_bytes": 141,
+  "limitations": [
+    "Candidate counts per field and category, not unique people or match spans.",
+    "Context signals may include malformed identifiers; checksum/format resemblance does not prove issuance.",
+    "No names, addresses, identifiers, paths, raw values, hashes, or row locations are emitted.",
+    "No complete PII coverage, anonymity guarantee, transformation, or release approval. Counts themselves may be sensitive."
+  ],
+  "limits": {
+    "cell_bytes": 262144,
+    "columns": 4096,
+    "input_bytes": 1073741824,
+    "row_bytes": 1048576,
+    "rows": 10000000
+  },
+  "null_cells": 1,
+  "rows": 2,
+  "schema_version": 1,
+  "status": "scan_completed_not_release_approval",
+  "value_cells": 5
+}

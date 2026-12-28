@@ -1,0 +1,605 @@
+{
+  "protocol": "synthetic-profile-v1",
+  "engine_version": "0.2.0-preview.1",
+  "seed_list": [
+    1103,
+    2207,
+    3343,
+    4493,
+    5501
+  ],
+  "cases_per_class_per_task": 200,
+  "total_cases": 11200,
+  "acceptance": "Per-target strong pattern/format/checksum evidence. Context-only is review, not positive acceptance. Other targets not scored.",
+  "limitations": "Synthetic and correlated generator families; not real-world prevalence, independent human labels or full PII recall. Wilson intervals descriptive only, IID assumption not established. Payment-card hard negatives deliberately resemble valid syntax.",
+  "tasks": [
+    {
+      "task": "email",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "payment_card",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 20,
+      "fn": 0,
+      "tn": 180,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 0.909091,
+      "recall": 1.0,
+      "f1": 0.952381,
+      "precision_wilson_95": [
+        0.863761,
+        0.94038
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "ipv4",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "secret_marker",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "us_ssn",
+      "mode": "contextual_format_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 200,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "uk_nino",
+      "mode": "contextual_format_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 200,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "br_cpf",
+      "mode": "contextual_format_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 200,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "br_cnpj",
+      "mode": "contextual_format_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 200,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "za_id",
+      "mode": "contextual_format_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 200,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "in_pan",
+      "mode": "contextual_format_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 200,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "cn_id",
+      "mode": "contextual_format_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 200,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "tr_id",
+      "mode": "contextual_format_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 200,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_at",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_be",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_ch",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_de",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_es",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_fr",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_gb",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_ie",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_it",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_nl",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_pl",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_pt",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_tr",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_sa",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_ae",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    },
+    {
+      "task": "iban_br",
+      "mode": "unlabeled_pattern_or_checksum",
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 200,
+      "positive_context_only": 0,
+      "negative_context_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_wilson_95": [
+        0.981155,
+        1
+      ],
+      "recall_wilson_95": [
+        0.981155,
+        1
+      ]
+    }
+  ]
+}
