@@ -1,5 +1,7 @@
 # <img src="brand/logo.svg" width="36" alt=""> CohortFold
 
+By [Koray Öner](https://korayoner.dev/) · [Open-source portfolio](https://oss.korayoner.dev/)
+
 **How much more can someone learn by linking successive data releases?** CohortFold shows how groups shrink across releases, how masking affects analytical queries and what a signed result can establish. The interactive workspace runs locally in your browser using Rust and WebAssembly.
 
 [Open Studio](https://cohortfold.korayoner.dev/studio.html) · [Explore the example](https://cohortfold.korayoner.dev/) · [Download RC1](https://github.com/onerkoray/CohortFold/releases/tag/v1.0.0-rc.1) · [Trust model](https://cohortfold.korayoner.dev/trust.html) · [Build checks](https://github.com/onerkoray/CohortFold/actions/workflows/candidate.yml)

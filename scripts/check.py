@@ -96,6 +96,10 @@ def check():
         need('noindex' not in html.lower() and 'private software review' not in html.lower(),f)
         graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))['@graph']
         need(graph[0]['url']==url and graph[0]['description']==page.select('meta','name','description'), 'page metadata')
+        author=graph[1]['author']
+        need(author=={'@type':'Person','name':'Koray Öner','url':'https://korayoner.dev/'}, 'author metadata')
+        need(sum(k=='a' and 'author' in t.get('rel','').split() and t.get('href')==author['url']
+                 for k,t in page.tags)==1, f+' author link')
         need(graph[1]['softwareVersion']==version and graph[2]['codeRepository']==graph[1]['sameAs'], 'source metadata')
     locs=[n.text for n in ET.parse(WEB/'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
     need(locs==urls and BASE+'sitemap.xml' in (WEB/'robots.txt').read_text(),'sitemap')

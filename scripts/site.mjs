@@ -10,6 +10,7 @@ const save=(path,body)=>{
   } else writeFileSync(path,body);
 };
 const root=config('web'), gh='https://github.com/'+root.repo;
+const author={'@type':'Person',name:'Koray Öner',url:'https://korayoner.dev/'};
 const pages=[
   ['index.html','Overview',root.title,root.description],
   ['guide.html','Guide','CohortFold Studio guide | Explore a synthetic release','Follow a synthetic project from a customer and order graph to the Pareto frontier. Compare release histories and check the source archive offline.'],
@@ -21,7 +22,7 @@ for (const [file,label,title,description] of pages){
   const app={'@type':'SoftwareApplication','@id':root.url+'#software',name:root.name,url:root.url,
     operatingSystem:'Cross-platform',applicationCategory:'DeveloperApplication',
     softwareVersion:read('VERSION').trim(),license:root.url+'LICENSE.txt',
-    description:root.description, image:root.url+'og.png',sameAs:gh};
+    author, description:root.description, image:root.url+'og.png',sameAs:gh};
   const data={'@context':'https://schema.org','@graph':[
     {'@type':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'en',about:{'@id':app['@id']}},
     app, {'@type':'SoftwareSourceCode',name:'CohortFold',codeRepository:gh,programmingLanguage:['Rust','Python','JavaScript'],targetProduct:{'@id':app['@id']},license:app.license}
@@ -44,9 +45,12 @@ ${meta}
 <script src="site.js" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><!-- kd:brand -->
+<header class="bar"><div class="identity">
+<!-- kd:brand -->
 ${brand}
 <!-- /kd:brand -->
+<span class="byline">by <a rel="author noreferrer" href="${author.url}">${esc(author.name)}</a></span>
+</div>
 <nav aria-label="Main">${nav}</nav>
 <div class="tools"><button type="button" id="theme" aria-label="Switch theme" hidden><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg></button>
 <a class="github" aria-label="Source on GitHub" href="${gh}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-4c-4 1-4-2-6-2m12 6v-3a4 4 0 0 0-1-3c4-.5 7-2 7-7a5 5 0 0 0-1.5-3A5 5 0 0 0 19 2l-4 2a14 14 0 0 0-6 0L5 2a5 5 0 0 0-.5 3A5 5 0 0 0 3 8c0 5 3 6.5 7 7a4 4 0 0 0-1 3"/></svg></a>

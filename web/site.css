@@ -12,9 +12,12 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:transparent
 .skip:focus{top:10px}
 .bar,.bar nav,.tools,.row,.detail,.actions,.btn,.launch,.github,#theme,.eyebrow{display:flex;align-items:center}
 .bar{height:var(--kd-bar);padding-inline:20px;border-bottom:1px solid var(--kd-line2);gap:26px}
-.bar .brand{margin-right:auto}
+.identity{display:flex;align-items:center;gap:10px;margin-right:auto}
+.bar .brand small{display:none}
+.byline{font-size:13px;color:var(--quiet);white-space:nowrap}
+.byline a{display:inline-flex;align-items:center;min-height:26px}
 .brand,.brand:hover,.btn:hover,.github:hover,.launch:hover{text-decoration:none}
-.bar .brand small,.bar nav a,.tools,.foot,.foot a,.foot .kd-by,.foot .kd-family summary,.foot nav span{color:var(--quiet)}
+.bar nav a,.tools,.foot,.foot a,.foot .kd-by,.foot .kd-family summary,.foot nav span{color:var(--quiet)}
 .bar nav{gap:23px}
 .bar nav a:hover,.bar nav [aria-current],.tools a:hover,.tools button:hover,.foot a:hover{color:var(--kd-text)}
 .bar nav [aria-current]{color:var(--blue)}
@@ -96,7 +99,7 @@ pre{padding:20px;overflow:auto;font:13px/1.8 var(--kd-mono);color:var(--blue)}
 @media(max-width:960px){
 .hero{gap:4%;grid-template-columns:.92fr 1.08fr}
 .panel{padding:16px}
-.bar{gap:14px}.bar .brand small{display:none}
+.bar{gap:14px}
 .block{padding:17px}.trio{gap:10px}
 }
 @media(max-width:800px){
@@ -106,12 +109,16 @@ main{width:min(92%,600px)}
 :root body .hero .hero-copy h1{font-size:clamp(32px,8.8vw,44px)}
 section,.intro{padding:32px 0}
 .bar{padding-inline:12px}.bar nav{gap:14px}
+.identity{flex-direction:column;align-items:flex-start;gap:0}
+.byline{padding-left:33px;font-size:12px}
 }
-@media(max-width:570px){
+@media(max-width:640px){
 .bar{height:auto;flex-wrap:wrap;gap:0;padding:8px 12px 0}
 .bar nav{order:3;width:100%;gap:22px}
 .bar nav a{padding:9px 0}
 .tools{gap:0}.launch{margin-left:3px;padding:5px 9px}
+}
+@media(max-width:570px){
 .foot{padding:12px}
 .btn{padding:10px 13px;gap:8px}
 .actions{gap:8px}
