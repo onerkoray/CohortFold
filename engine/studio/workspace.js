@@ -230,3 +230,12 @@ document.addEventListener("keydown",e=>{
   e.preventDefault();if(!switcher.open)openSwitcher();
  }
 });
+
+// A partly visible tab can receive keyboard focus without scrolling into view.
+$("navigation").addEventListener("focusin",event=>{
+ const item=event.target.closest("button[data-tab]"),bar=event.currentTarget;
+ if(!item||!item.matches(":focus-visible")||bar.scrollWidth<=bar.clientWidth)return;
+ const bounds=bar.getBoundingClientRect(),rect=item.getBoundingClientRect();
+ if(rect.left<bounds.left)bar.scrollLeft-=Math.ceil(bounds.left-rect.left);
+ else if(rect.right>bounds.right)bar.scrollLeft+=Math.ceil(rect.right-bounds.right);
+});

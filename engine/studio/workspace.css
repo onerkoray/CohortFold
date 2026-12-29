@@ -143,3 +143,6 @@ kbd{font:11px var(--mono);color:var(--muted)}
  button[aria-pressed=true]{outline:2px solid Highlight}
  .cursor,.crosshair,.guide,polyline{stroke:CanvasText}
 }
+@media(max-width:760px){
+ #navigation button:focus-visible{outline-offset:-3px}
+}

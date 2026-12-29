@@ -108,10 +108,22 @@ def check():
     for name in ('LICENSE','NOTICE'):
         need((WEB/name).read_bytes()==(WEB/(name+'.txt')).read_bytes(), 'legal copy mismatch')
     need('noindex' in (WEB/'404.html').read_text(), 'error page indexing')
-    release='https://github.com/onerkoray/CohortFold/releases/download/v'+version+'/'
-    for file in ['SHA256SUMS',f'CohortFold-Source-{version}.zip',f'CohortFold-Web-{version}.zip']:
-        for path in [ROOT/'README.md',WEB/'guide.html']:
-            need(release+file in path.read_text(),f'missing release link in {path.name}')
+    for path in [ROOT/'README.md', WEB/'guide.html']:
+        text = path.read_text()
+        for name in ['SHA256SUMS', f'CohortFold-Source-{version}.zip', f'CohortFold-Web-{version}.zip']:
+            need(name in text, f'missing release artifact in {path.name}')
+        need('https://github.com/onerkoray/CohortFold/releases' in text, 'release catalogue')
+    command(*py, 'engine/scripts/supply_chain.py')
+    command(*py, 'scripts/test_archives.py')
+    subprocess.run(['node','tests/studio/unit.mjs'], cwd=ROOT/'engine', check=True)
+    for file in (WEB/'studio.html', ROOT/'engine/dist/ZeroLeak-Offline.html'):
+        worker, = re.findall(rb'const WORKER_BASE64="([A-Za-z0-9+/=]+)"', file.read_bytes())
+        wasm, = re.findall(rb'const WASM_BASE64="([A-Za-z0-9+/=]+)"', base64.b64decode(worker, validate=True))
+        need(base64.b64decode(wasm, validate=True) == (ROOT/'engine/dist/zeroleak_wasm.wasm').read_bytes(),
+             'embedded WASM mismatch')
+    for path in (ROOT/'NOTICE', ROOT/'SECURITY.md', ROOT/'engine/studio/README-STUDIO.md',
+                 ROOT/'engine/dist/studio/index.html', WEB/'NOTICE'):
+        need(version in path.read_text(), f'stale release label in {path.name}')
     headers=json.loads((WEB/'vercel.json').read_text())['headers']
     rules={h["source"]:{x["key"]:x["value"] for x in h["headers"]} for h in headers}
     need('X-Robots-Tag' not in rules['/(.*)'] and 'noindex' in rules['/studio.html']['X-Robots-Tag'], 'index settings')

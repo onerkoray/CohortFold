@@ -5,7 +5,7 @@
   "brand_href": "index.html",
   "logo": "../brand/logo.svg",
   "profilePage": true,
-  "note": "<a href=\"NOTICE.txt\">Notices</a> · <a href=\"LICENSE.txt\">License</a> · <a href=\"https://github.com/onerkoray/CohortFold/releases/tag/v1.0.0-rc.1\">1.0.0-rc.1</a>",
+  "note": "<a href=\"NOTICE.txt\">Notices</a> · <a href=\"LICENSE.txt\">License</a> · <a href=\"https://github.com/onerkoray/CohortFold/releases\">1.0.0-rc.2</a>",
   "pages": [
     "guide.html",
     "trust.html"

@@ -1,6 +1,6 @@
 # Security policy
 
-CohortFold 1.0.0-rc.1 is an unsigned evaluation build. Use synthetic data only. Independent security review is outstanding.
+CohortFold 1.0.0-rc.2 is an unsigned evaluation build. Use synthetic data only. Independent security review is outstanding.
 
 Do not submit actual sensitive data, secrets, local file paths, or patient/customer information in bug reports. Use minimal entirely synthetic reproductions. Use [GitHub private vulnerability reporting](https://github.com/onerkoray/CohortFold/security/advisories/new). If it is unavailable, request a secure channel through the maintainer’s public profile without disclosing details. Never file a vulnerability in a public issue.
 

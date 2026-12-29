@@ -1,6 +1,6 @@
 # ZeroLeak
 
-ZeroLeak is the internal engine distributed with CohortFold 1.0.0-rc.1. Preserve these component names when running commands or inspecting protocol versions.
+ZeroLeak is the internal engine distributed with CohortFold 1.0.0-rc.2. Preserve these component names when running commands or inspecting protocol versions.
 
 Inspect and plan structured data releases using versioned, deterministic contracts and policies. The eventual goal is to measure privacy risk and analytical utility without uploading records. This is a research-oriented engineering foundation, not an anonymity guarantee.
 

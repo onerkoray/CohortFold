@@ -12,7 +12,7 @@
 *By [Koray Öner](https://korayoner.dev/) · [Open-source portfolio](https://oss.korayoner.dev/)*
 
 > [!IMPORTANT]
-> **Use synthetic data only.** The 1.0.0-rc.1 release candidate is unsigned. Independent security review and production acceptance are pending. The screenshots show the current Studio on `main`. The [RC1 downloads](https://github.com/onerkoray/CohortFold/releases/tag/v1.0.0-rc.1) contain the earlier interface.
+> **Use synthetic data only.** CohortFold 1.0.0-rc.2 is an unsigned release candidate. Independent security review and production acceptance are pending. Both RC2 archives include the Studio workflow shown below. The screenshots were captured before the version label changed.
 
 ## What changes when you link four releases?
 
@@ -76,12 +76,14 @@ Selecting points only changes the comparison. Applying an eligible policy update
 
 ## Run locally
 
-For the **current interface**, open `web/studio.html` from a trusted checkout of `main` in desktop Chromium. The file includes its worker, fonts and WebAssembly module. See the [Studio guide](engine/studio/README-STUDIO.md) for controls and shortcuts.
+Open `web/studio.html` from a trusted checkout in desktop Chromium. Studio includes its worker, fonts and WebAssembly module. The [Studio guide](engine/studio/README-STUDIO.md) covers controls and shortcuts.
 
-For the **original RC1 build**, check the ZIP against the [published SHA-256 digests](https://github.com/onerkoray/CohortFold/releases/download/v1.0.0-rc.1/SHA256SUMS) before extraction. GitHub’s automatic source snapshots have different bytes.
+Check the version in [GitHub Releases](https://github.com/onerkoray/CohortFold/releases) or your offline distribution. RC1 has an earlier interface. GitHub’s automatic source snapshots differ from these curated packages.
 
-- [Web ZIP](https://github.com/onerkoray/CohortFold/releases/download/v1.0.0-rc.1/CohortFold-Web-1.0.0-rc.1.zip) — Open `CohortFold-Web/index.html` for the offline demo.
-- [Source ZIP](https://github.com/onerkoray/CohortFold/releases/download/v1.0.0-rc.1/CohortFold-Source-1.0.0-rc.1.zip) — Includes the Rust crates, Python adapters and verification tools. Start at `CohortFold/web/index.html`.
+- **CohortFold-Web-1.0.0-rc.2.zip** — Extract and open `CohortFold-Web/index.html` for the offline demo.
+- **CohortFold-Source-1.0.0-rc.2.zip** — Includes the same demo at `CohortFold/web/index.html`, Rust crates, Python adapters and verification tools.
+
+Compare both ZIPs with the matching `SHA256SUMS` before extraction. With all three files in one directory on Linux, run `sha256sum -c SHA256SUMS`. See the [RC2 review guide](docs/RC2.md) for the offline checks and release limits.
 
 <details>
 <summary>Verify a source archive or check a Git checkout</summary>

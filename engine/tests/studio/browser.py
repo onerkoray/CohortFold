@@ -179,6 +179,20 @@ def main():
         click("jump");fill("jump-query","overview");page.keyboard.press("Enter")
         check("jump navigation clears vault inputs",not page.locator("#v-pass").input_value())
         check("jump query not retained",not page.locator("#jump-query").input_value())
+        # Chromium may leave a partially clipped tab focused after Tab or Shift+Tab.
+        page.set_viewport_size({"width":320,"height":844})
+        tabs=page.locator("#navigation [data-tab]")
+        tabs.first.focus()
+        for key,order in [("Tab",range(1,tabs.count())),("Shift+Tab",range(tabs.count()-2,-1,-1))]:
+            for index in order:
+                page.keyboard.press(key)
+                expect(tabs.nth(index)).to_be_focused()
+                assert tabs.nth(index).evaluate("""button=>{
+                    const nav=button.parentElement.getBoundingClientRect();
+                    const rect=button.getBoundingClientRect();
+                    return rect.left>=nav.left-1 && rect.right<=nav.right+1;
+                }"""), (key,index)
+            check("320px section navigation fully visible with "+key)
         # Responsive across all sections and light palette.
         page.set_viewport_size({"width":390,"height":844})
         for name in ["overview","graph","pareto","scan","evidence","artifacts"]:

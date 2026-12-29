@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.0.0-rc.2 · Release candidate
+
+- Ship the interactive four-release overview, Studio field filters, keyboard navigation, linked-table highlighting and side-by-side Pareto comparison together in the source and web packages.
+- Keep focused section labels and outlines visible in the scrollable mobile navigation. Cover both keyboard directions at 320 CSS pixels.
+- Include the illustrated walkthrough, portfolio and author links, and readable license and notice pages.
+- Check the full web payload against the source archive and compare the standalone Studio and embedded WASM during packaging. Refresh the locked dependency evidence.
+- Preserve the native adapter, engine versions, protocol identifiers and original RC1 archives. This unsigned candidate is for synthetic evaluation only.
+
 ## 1.0.0-rc.1 · Release candidate
 
 An offline evaluation of cross-release grouping, policy simulation and local evidence verification. Start with the four synthetic releases. The home page and the eight Studio sections work without a network connection. Source and web builds have separate file inventories.

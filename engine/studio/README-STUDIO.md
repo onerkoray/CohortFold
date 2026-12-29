@@ -1,4 +1,4 @@
-# CohortFold Studio 1.0.0-rc.1
+# CohortFold Studio 1.0.0-rc.2
 
 Extract the entire archive. In engine/dist/studio open **index.html** in a current Chromium-based
 browser, then select Launch offline Studio. Or open ZeroLeak-Studio.html
@@ -10,7 +10,8 @@ fails closed; Chromium is tested, other browser engines are not yet validated.
 
 Open **Jump to** or press Ctrl+K (⌘K on macOS) outside an input to find a
 section. Use the arrow keys and Enter to navigate. Escape closes the dialog
-or stops playback. Search covers only section names.
+or stops playback. Search covers only section names. On narrow screens, Tab and Shift+Tab
+bring the focused section into view.
 
 1. **Overview** plays a fixed synthetic example for the 108 people present
    in all four releases. The chart never displays an imported report.

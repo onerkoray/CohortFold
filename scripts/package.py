@@ -5,6 +5,7 @@ import sys
 import zipfile
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check import check, need, ROOT
+from check_archives import verify
 
 def make():
     check()
@@ -36,6 +37,7 @@ def make():
                 need(z.read(top+'/'+path)==data,path)
         sums.append(sha256(dest.read_bytes()).hexdigest()+'  '+dest.name+'\n')
     (output/'SHA256SUMS').write_bytes(''.join(sums).encode('ascii'))
+    verify(output, version)
     print(''.join(sums))
 
 

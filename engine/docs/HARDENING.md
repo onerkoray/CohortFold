@@ -2,7 +2,7 @@
 
 The historical Stage 20 assurance record is held separately. The earlier candidate checker binds a different UI and a study package and is excluded. Do not reuse it to authorize this build. Check both inventories, the offline distribution and current source before any transfer. Read SECURITY.md. Nothing in this distribution establishes a production audit, a publisher signature or an accessibility claim.
 
-From a fresh engine directory run python scripts/verify_package.py --strict before generating any files. The independent build script scripts/reproduce.py requires a prepared offline toolchain. No successful native rebuild is claimed here. Preserve private paths, credentials and reports outside the source tree.
+From a fresh engine directory run python scripts/verify_package.py --strict before generating any files. The independent build script scripts/reproduce.py requires a prepared offline toolchain. Keep fresh build results separate from historical measurements. Preserve private paths, credentials and reports outside the source tree.
 
 ## Native and browser builds
 
@@ -80,7 +80,7 @@ crate sources and compared bytewise. The two font binaries and OFL notices
 are hashed. 
 Original code remains Apache-2.0. Keep the upstream notices with the product.
 
-The OSV snapshot contained 3,366 crates.io records. Ten distinct advisory
+The 2026-12-29 OSV snapshot contained 3,376 crates.io records. Ten distinct advisory
 IDs concerned names in the dependency closure. Some IDs describe the same
 issue. None matched a pinned version in this snapshot. For example the two
 reviewed serde_json ranges ending at 1.0.157 exclude that fixed version.

@@ -8,12 +8,12 @@
   },
   "artifacts": {
     "ZeroLeak-Studio.html": {
-      "bytes": 3193795,
-      "sha256": "c7660bea11a1204302382a5d97f8259de38cefa1063d85b1a63603ad38173247"
+      "bytes": 3194415,
+      "sha256": "03de080c004ce3770988ce1533a66528b42d574521b1a85949490050b44b911f"
     },
     "index.html": {
       "bytes": 146798,
-      "sha256": "fb51ed462fe7536870748715c46237fa08e9fb61961a7567e3b3b1cea55689f4"
+      "sha256": "9fc0f1f79a73eba4e3bdb909a1eed003765a5957beb3487406826201e6954571"
     }
   },
   "fonts": {

@@ -1,6 +1,6 @@
 # Site and discovery
 
-[CohortFold](https://cohortfold.korayoner.dev/) is hosted on Vercel. The [source repository](https://github.com/onerkoray/CohortFold) includes the page templates. The [RC1 archives](https://github.com/onerkoray/CohortFold/releases/tag/v1.0.0-rc.1) are frozen. The main branch also contains subsequent documentation and site fixes.
+[CohortFold](https://cohortfold.korayoner.dev/) is hosted on Vercel. The [source repository](https://github.com/onerkoray/CohortFold) includes the page templates. The [RC1 archives](https://github.com/onerkoray/CohortFold/releases/tag/v1.0.0-rc.1) are frozen. The RC2 package includes the updated Studio, interactive overview and documentation. Preparing these files does not update the production deployment.
 
 | Path | Role | Search setting |
 |---|---|---|

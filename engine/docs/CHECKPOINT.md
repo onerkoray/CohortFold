@@ -1,6 +1,6 @@
 # Current software scope
 
-This is the software-only CohortFold 1.0.0-rc.1 distribution. The historical notes below concern earlier versions. For current contents see the root inventory.
+This is the software-only CohortFold 1.0.0-rc.2 distribution. The historical notes below concern earlier versions. For current contents see the root inventory.
 
 # Private source checkpoint
 

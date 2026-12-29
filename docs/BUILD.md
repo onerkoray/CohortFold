@@ -2,16 +2,17 @@
 
 Use a trusted clean extraction on Linux with CPython 3.12 and Node.js 22 or later. No package installation is needed to inspect this snapshot. Verify the distribution against an independent digest before executing bundled code.
 
-## Frozen snapshot
+## Curated packages
 
 ```sh
 python -IB scripts/check.py
-python -IB scripts/package.py ../out-rc1
+python -IB scripts/package.py ../out-rc2
+python -IB scripts/check_archives.py ../out-rc2 1.0.0-rc.2
 ```
 
-The second command creates unsigned source and web ZIPs in an empty directory. Only entries in the stored inventories are selected. New and ignored files cannot enter the packages by accident. The strict root verifier is for a pristine extraction, since a Git checkout includes additional files. For byte-for-byte ZIP comparisons use the same Python and zlib versions.
+The packaging command creates unsigned source and web ZIPs in an empty directory. Only entries in the stored inventories are selected. New and ignored files cannot enter the packages by accident. The strict root verifier is for a pristine extraction, since a Git checkout includes additional files. For byte-for-byte ZIP comparisons use the same Python and zlib versions.
 
-The check rebuilds the two offline Studio HTML files from local inputs and the **bundled** WebAssembly binary. It verifies inline CSP hashes, site generation, local links and discovery metadata. It does not compile Rust, audit dependencies or sign a release. See [engine instructions](../engine/README.md) and [native adapter](../native/README.md) for component-specific builds. Do not change the recorded protocol versions to match the distribution tag.
+The check rebuilds the two offline Studio HTML files from local inputs and the **bundled** WebAssembly binary. It verifies inline CSP hashes, site generation, local links and discovery metadata. It checks the stored advisory evidence and runs offline regression controls. It does not compile Rust, refresh advisories or sign a release. The archive check can also run separately on a downloaded pair. See the [candidate review guide](RC2.md). See [engine instructions](../engine/README.md) and [native adapter](../native/README.md) for component-specific builds. Do not change the recorded protocol versions to match the distribution tag.
 
 ## Presentation edits
 
