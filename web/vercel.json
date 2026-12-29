@@ -45,5 +45,23 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "https://cohortfold.korayoner.dev/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "cohortfold.vercel.app"
+        }
+      ],
+      "destination": "https://cohortfold.korayoner.dev/:path*",
+      "permanent": true
+    }
   ]
 }

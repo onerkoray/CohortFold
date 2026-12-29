@@ -124,7 +124,12 @@ def check():
     for path in (ROOT/'NOTICE', ROOT/'SECURITY.md', ROOT/'engine/studio/README-STUDIO.md',
                  ROOT/'engine/dist/studio/index.html', WEB/'NOTICE'):
         need(version in path.read_text(), f'stale release label in {path.name}')
-    headers=json.loads((WEB/'vercel.json').read_text())['headers']
+    config=json.loads((WEB/'vercel.json').read_text())
+    headers=config['headers']
+    index,alias=config['redirects']
+    need(index==dict(source='/index.html',destination=BASE,permanent=True),'canonical index')
+    need(alias==dict(source='/:path*',destination=BASE+':path*',permanent=True,
+                     has=[dict(type='host',value='cohortfold.vercel.app')]),'canonical host')
     rules={h["source"]:{x["key"]:x["value"] for x in h["headers"]} for h in headers}
     need('X-Robots-Tag' not in rules['/(.*)'] and 'noindex' in rules['/studio.html']['X-Robots-Tag'], 'index settings')
     need("frame-ancestors 'none'" in rules['/(.*)']['Content-Security-Policy'], 'framing policy')

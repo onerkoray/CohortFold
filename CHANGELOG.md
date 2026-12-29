@@ -1,5 +1,11 @@
 # Release notes
 
+## Site maintenance after RC2
+
+- Keep Studio panels in sync with section links and browser history. Store only fixed panel names in the URL.
+- Redirect the production Vercel alias and explicit index page to the canonical site. Preserve relative links for offline use.
+- The published RC2 tag and downloadable archives remain unchanged.
+
 ## 1.0.0-rc.2 · Release candidate
 
 - Ship the interactive four-release overview, Studio field filters, keyboard navigation, linked-table highlighting and side-by-side Pareto comparison together in the source and web packages.

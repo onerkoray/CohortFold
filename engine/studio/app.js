@@ -131,8 +131,15 @@ async function bindDigest(){
   updateModel((c,p)=>{p.contract_digest=r.contract_digest},"bind");
  }catch(e){reportError(e)}
 }
-function navigate(tab,focus=true){
+// Only constant panel names enter browser history. Never serialize workspace state.
+const sectionNames = new Set(["overview","graph","pareto","history","scan","evidence","vault","artifacts"]);
+function navigate(tab,focus=true,record=true){
+ if(!sectionNames.has(tab))return;
  const target=$("panel-"+tab);if(!target)return;
+ if(record && tab!==state.tab && location.hash!=="#"+tab){
+  try { window.history.pushState(null,"","#"+tab); }
+  catch { location.hash=tab; } // Some offline viewers restrict the History API.
+ }
  if(tab!=="overview")stopPreview();
  if(state.tab==="vault"&&tab!=="vault")clearVault();
  state.tab=tab;document.querySelectorAll(".page").forEach(p=>p.hidden=p!==target);
@@ -479,6 +486,14 @@ function adoptPair(c,p,r){
  state.epoch++;state.c=c;state.p=p;state.bound=true;state.prior=[];state.future=[];state.plan=r;state.rev++;state.planRev=state.rev;state.positions=graphLayout(c);camera={x:0,y:0,z:1};state.editRelation=null;syncPositions();state.scan=null;state.evidence=null;state.sim=null;state.selectedCandidate=null;state.simDirty=false;renderScan(null);renderEvidence(null);renderSim();refreshModel();resetRelation();
 }
 
-// Restrict entry points to fixed sections, never interpret arbitrary fragments.
-const startSection = location.hash.slice(1);
-if (["graph","pareto","history","scan","evidence","vault","artifacts"].includes(startSection)) addEventListener("DOMContentLoaded", () => navigate(startSection,false), {once:true});
+function restoreSection(focus){
+ const tab=location.hash.slice(1)||"overview";
+ if(tab!==state.tab && sectionNames.has(tab))navigate(tab,focus,false);
+}
+addEventListener("DOMContentLoaded",()=>restoreSection(false),{once:true});
+addEventListener("hashchange",()=>restoreSection(true));
+// The skip link moves keyboard focus without replacing a shareable section URL.
+document.querySelector('a.skip[href="#workspace"]').addEventListener("click",event=>{
+ event.preventDefault();
+ $("workspace").focus();
+});
