@@ -4,6 +4,8 @@
 
 [**Open Studio**](https://cohortfold.korayoner.dev/studio.html) · [Interactive example](https://cohortfold.korayoner.dev/) · [Guide](https://cohortfold.korayoner.dev/guide.html) · [Trust model](https://cohortfold.korayoner.dev/trust.html) · [Build checks](https://github.com/onerkoray/CohortFold/actions/workflows/candidate.yml)
 
+[Cite v1.0.0-rc.2](CITATION.cff) · [DOI 10.5281/zenodo.25832524](https://doi.org/10.5281/zenodo.25832524)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/studio-dark.png">
   <img src="docs/images/studio-light.png" width="100%" alt="CohortFold Studio overview with a four-release chart, seven field policies and the draft planner status. The linked count is 49 and the latest release alone gives 6.">

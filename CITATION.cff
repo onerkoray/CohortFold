@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use version 1.0.0-rc.2, please cite this release."
+type: software
+title: "CohortFold. Privacy risk across linked data releases"
+doi: "10.5281/zenodo.25832524"
+version: "1.0.0-rc.2"
+date-released: "2026-12-29"
+authors:
+  - family-names: "Öner"
+    given-names: "Koray"
+    orcid: "https://orcid.org/0009-0005-8730-3577"
+license: Apache-2.0
+repository-code: "https://github.com/onerkoray/CohortFold"
+url: "https://github.com/onerkoray/CohortFold/releases/tag/v1.0.0-rc.2"
+commit: "5f6e6d44761908ba6c71555bd9aaeb06f1839795"
