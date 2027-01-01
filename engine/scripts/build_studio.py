@@ -11,7 +11,7 @@ def build(wasm_path,out):
  if not wasm.startswith(b"\0asm\x01\0\0\0") or len(wasm)>8*1024*1024:raise SystemExit("Invalid WASM")
  fonts='\n'.join(f'@font-face{{font-family:{family};font-weight:{weights};font-display:swap;src:url(data:font/woff2;base64,{b64((ROOT/"studio/fonts"/file).read_bytes())}) format("woff2")}}' for family,weights,file in [('Inter','100 900','inter.woff2'),('"JetBrains Mono"','100 800','jetbrains.woff2')])
  style=read("style.css").replace("{{FONTS}}",fonts)
- worker='"use strict";\nconst WASM_BASE64='+json.dumps(b64(wasm))+';\n'+(ROOT/"portable/engine.js").read_text()+read("simulation.js")+read("history.js")+read("vault.js")+read("worker.js")
+ worker='"use strict";\nconst WASM_BASE64='+json.dumps(b64(wasm))+';\n'+(ROOT/"portable/engine.js").read_text(encoding="utf-8")+read("simulation.js")+read("history.js")+read("vault.js")+read("worker.js")
  examples={"contract":"contract.json","policy":"policy.json","spec":"analysis-spec.json","scan":"synthetic-scan.jsonl","envelope":"evidence-wire-vector/public-envelope.json","key":"evidence-wire-vector/test-public.pub"}
  demo={key:b64((ROOT/"examples"/p).read_bytes()) for key,p in examples.items()}
  script='"use strict";\nconst WORKER_BASE64='+json.dumps(b64(worker.encode()))+';\nconst DEMO='+json.dumps(demo,separators=(",",":"))+';\nconst SIM_PROTOCOL="zeroleak-studio-simulation-v1";const SCENARIOS='+json.dumps({"balanced":"Balanced retail cohort","clustered":"Clustered customer ages","sparse":"Sparse customer ages"})+';\n'+read("model.js")+read("app.js")+read("vault-ui.js")+read("history-ui.js")+"\n"+read("workspace.js")
@@ -30,6 +30,6 @@ def build(wasm_path,out):
   data=(out/name).read_bytes();artifacts[name]={"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()};print(name,len(data),artifacts[name]["sha256"])
  def metadata(data):return {"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}
  info={"version":(ROOT/"VERSION").read_text().strip(),"studio_profile":"zeroleak-studio-simulation-v1","portable_engine":"0.6.0-preview.1","wasm":metadata(wasm),"artifacts":artifacts,"fonts":{p.name:metadata(p.read_bytes()) for p in sorted((ROOT/"studio/fonts").glob("*.woff2"))},"runtime_dependencies":"Supporting browser only; network disabled by CSP"}
- (out/"build-info.json").write_text(json.dumps(info,indent=2)+"\n",encoding="utf-8")
+ (out/"build-info.json").write_text(json.dumps(info,indent=2)+"\n",encoding="utf-8",newline="\n")
 if __name__=="__main__":
  p=argparse.ArgumentParser();p.add_argument("--wasm",type=Path,default=ROOT/"dist/zeroleak_wasm.wasm");p.add_argument("--output",type=Path,default=ROOT/"dist/studio");a=p.parse_args();build(a.wasm,a.output)

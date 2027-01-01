@@ -55,7 +55,7 @@ def check():
     command('node','scripts/check-history.mjs')
     for script in ('app.js','workspace.js','history-ui.js'):
         command('node','--check','engine/studio/'+script)
-    version = (ROOT/'VERSION').read_text().strip()
+    version = (ROOT/'VERSION').read_text(encoding='utf-8').strip()
     need(re.fullmatch(r'\d+\.\d+\.\d+-rc\.\d+',version), 'unexpected version')
     with tempfile.TemporaryDirectory() as dest:
         command(*py,'engine/scripts/build_studio.py','--output',dest)
@@ -93,7 +93,7 @@ def check():
         need(page.select('meta','property','og:image')==BASE+'og.png', 'social image')
         need(page.select('meta','name','twitter:card')=='summary_large_image','Twitter card')
         need(sum(k=='h1' for k,_ in page.tags)==1, 'heading')
-        html=(WEB/f).read_text()
+        html=(WEB/f).read_text(encoding='utf-8')
         need('noindex' not in html.lower() and 'private software review' not in html.lower(),f)
         graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))['@graph']
         need(graph[0]['url']==url and graph[0]['description']==page.select('meta','name','description'), 'page metadata')
@@ -103,13 +103,13 @@ def check():
                  for k,t in page.tags)==1, f+' author link')
         need(graph[1]['softwareVersion']==version and graph[2]['codeRepository']==graph[1]['sameAs'], 'source metadata')
     locs=[n.text for n in ET.parse(WEB/'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-    need(locs==urls and BASE+'sitemap.xml' in (WEB/'robots.txt').read_text(),'sitemap')
+    need(locs==urls and BASE+'sitemap.xml' in (WEB/'robots.txt').read_text(encoding='utf-8'),'sitemap')
     need(struct.unpack('>II',(WEB/'og.png').read_bytes()[16:24])==(1200,630),'card dimensions')
     for name in ('LICENSE','NOTICE'):
         need((WEB/name).read_bytes()==(WEB/(name+'.txt')).read_bytes(), 'legal copy mismatch')
-    need('noindex' in (WEB/'404.html').read_text(), 'error page indexing')
+    need('noindex' in (WEB/'404.html').read_text(encoding='utf-8'), 'error page indexing')
     for path in [ROOT/'README.md', WEB/'guide.html']:
-        text = path.read_text()
+        text = path.read_text(encoding='utf-8')
         for name in ['SHA256SUMS', f'CohortFold-Source-{version}.zip', f'CohortFold-Web-{version}.zip']:
             need(name in text, f'missing release artifact in {path.name}')
         need('https://github.com/onerkoray/CohortFold/releases' in text, 'release catalogue')
@@ -123,8 +123,8 @@ def check():
              'embedded WASM mismatch')
     for path in (ROOT/'NOTICE', ROOT/'SECURITY.md', ROOT/'engine/studio/README-STUDIO.md',
                  ROOT/'engine/dist/studio/index.html', WEB/'NOTICE'):
-        need(version in path.read_text(), f'stale release label in {path.name}')
-    config=json.loads((WEB/'vercel.json').read_text())
+        need(version in path.read_text(encoding='utf-8'), f'stale release label in {path.name}')
+    config=json.loads((WEB/'vercel.json').read_text(encoding='utf-8'))
     headers=config['headers']
     index,alias=config['redirects']
     need(index==dict(source='/index.html',destination=BASE,permanent=True),'canonical index')
@@ -133,7 +133,7 @@ def check():
     rules={h["source"]:{x["key"]:x["value"] for x in h["headers"]} for h in headers}
     need('X-Robots-Tag' not in rules['/(.*)'] and 'noindex' in rules['/studio.html']['X-Robots-Tag'], 'index settings')
     need("frame-ancestors 'none'" in rules['/(.*)']['Content-Security-Policy'], 'framing policy')
-    static=(WEB/'_headers').read_text()
+    static=(WEB/'_headers').read_text(encoding='utf-8')
     need(static.count('X-Robots-Tag')==1 and '/studio.html\n  X-Robots-Tag: noindex' in static,'static headers')
     for f in [ROOT/'brand/logo.svg' ,ROOT/'brand/history.svg',WEB/'favicon.svg']:
         ET.parse(f)
